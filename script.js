@@ -8,7 +8,7 @@ const fichier = document.getElementById("fichier");
 const apparence = document.getElementById("apparence");
 const boutonApparence = document.getElementById("modifier-apparence");
 
-const champsInfos = ["auteur", "titre", "annee", "commentaire"];
+const champsInfos = ["auteur", "titre", "annee", "tags", "commentaire"];
 const champsApparence = ["affiche", "sens", "tome", "posTome", "largeur", "hauteur"];
 
 let etages = charger();
@@ -116,12 +116,73 @@ function creerLivre(livre) {
     return element;
 }
 
+// ---------- Tags ----------
+
+const barreTags = document.getElementById("tags");
+const selectionTags = new Set();
+
+function listeTags(livre) {
+    return (livre.tags ?? "")
+        .split(",")
+        .map(t => t.trim().toLowerCase())
+        .filter(Boolean);
+}
+
+function actualiserTags() {
+    const tous = [...new Set(etages.flat().flatMap(listeTags))].sort();
+
+    // oublie les tags qui n'existent plus
+    selectionTags.forEach(t => {
+        if (!tous.includes(t)) selectionTags.delete(t);
+    });
+
+    barreTags.replaceChildren(...[null, ...tous].map(tag => {
+        const bouton = document.createElement("button");
+        bouton.type = "button";
+        bouton.textContent = tag ?? "all";
+
+        const actif = tag ? selectionTags.has(tag) : selectionTags.size === 0;
+        bouton.classList.toggle("actif", actif);
+
+        bouton.onclick = () => {
+            if (!tag) selectionTags.clear();
+            else if (selectionTags.has(tag)) selectionTags.delete(tag);
+            else selectionTags.add(tag);
+
+            actualiserTags();
+        };
+
+        return bouton;
+    }));
+
+    const livres = new Map(etages.flat().map(l => [l.id, l]));
+
+    conteneur.querySelectorAll(".livre").forEach(element => {
+        const tags = listeTags(livres.get(element.dataset.id));
+
+        element.classList.toggle(
+            "grise",
+            ![...selectionTags].every(t => tags.includes(t))
+        );
+    });
+}
+
+document.getElementById("bouton-tags").onclick = () => {
+    barreTags.hidden = !barreTags.hidden;
+
+    if (barreTags.hidden) {
+        selectionTags.clear();
+        actualiserTags();
+    }
+};
+
 function afficher() {
     conteneur.replaceChildren(...etages.map(livres => {
         const etage = document.createElement("div");
         etage.className = "etage";
         etage.append(...livres.map(creerLivre));
         return etage;
+        actualiserTags();
     }));
 }
 

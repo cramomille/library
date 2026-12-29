@@ -19,6 +19,7 @@
     <h1>fifrelin's library</h1>
 
     <div id="actions">
+        <button type="button" id="bouton-tags">tags</button>
         <button type="button" id="ajouter">+ livre</button>
         <button type="button" id="ajouter-etage">+ étage</button>
         <button type="button" id="retirer-etage">− étage</button>
@@ -27,6 +28,8 @@
         <input type="file" id="fichier" accept=".json" hidden>
     </div>
 
+    <div id="tags" hidden></div>
+
     <div id="etageres"></div>
 
     <dialog id="fiche">
@@ -34,6 +37,7 @@
             <label>auteurice(s) <input name="auteur" autocomplete="off"></label>
             <label>titre <input name="titre" autocomplete="off"></label>
             <label>année <input name="annee" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+            <label>tags <input name="tags" placeholder="BD, fantasy, sci-fi" autocomplete="off"></label>
 
             <fieldset id="apparence">
                 <label>info affichée

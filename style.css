@@ -183,3 +183,23 @@ dialog textarea {
     justify-content: space-between;
     margin-top: 20px;
 }
+
+#tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin: -1.5rem 0 3rem;
+}
+
+#tags[hidden] {
+    display: none;
+}
+
+#tags button.actif {
+    color: #e84250;
+}
+
+.livre.grise {
+    background: #e5e5e5 !important;
+    color: #fff !important;
+}
