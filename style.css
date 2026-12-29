@@ -69,7 +69,6 @@ button:hover {
     flex-shrink: 0;
     padding: 6px 0;
     border-radius: 0;
-    box-shadow: inset -1px 0 rgba(0, 0, 0, 0.2);
     cursor: pointer;
     touch-action: manipulation;
     user-select: none;
@@ -199,7 +198,8 @@ dialog textarea {
 }
 
 #tags[hidden] {
-    display: none;
+    display: flex;
+    visibility: hidden;
 }
 
 #tags button.actif {
@@ -230,4 +230,22 @@ dialog textarea {
 
 .ligne-tags #choix-tags {
     flex: 1;
+}
+
+#pied {
+    margin-top: -10px;
+    text-align: left;
+    color: #9d9d9c;
+}
+
+#etiquette {
+    outline: none;
+}
+
+#etiquette:focus {
+    color: #e84250;
+}
+
+#etiquette:empty::before {
+    content: "étiquette";
 }

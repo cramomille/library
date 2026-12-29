@@ -172,6 +172,54 @@ document.getElementById("bouton-tags").onclick = () => {
     }
 };
 
+// ---------- Étiquette ----------
+
+const CLE_ETIQUETTE = "bibliotheque-etiquette";
+const champEtiquette = document.getElementById("etiquette");
+let etiquette = localStorage.getItem(CLE_ETIQUETTE) ?? "étiquette";
+
+function actualiserPied() {
+    champEtiquette.textContent = etiquette;
+    document.getElementById("compte").textContent = etages.flat().length;
+}
+
+champEtiquette.addEventListener("input", () => {
+    etiquette = champEtiquette.textContent.trim();
+    localStorage.setItem(CLE_ETIQUETTE, etiquette);
+});
+
+champEtiquette.addEventListener("keydown", e => {
+    if (e.key === "Enter") {
+        e.preventDefault();
+        champEtiquette.blur();
+    }
+});
+
+// accepte l'ancien format (étagères seules) et le nouveau
+function lireBibliotheque(donnees) {
+    const ancien = Array.isArray(donnees);
+    const liste = ancien ? donnees : donnees?.etages;
+
+    if (!estValide(liste)) return null;
+
+    return {
+        etages: liste.map(etage => etage.filter(Boolean)),
+        etiquette: ancien ? null : donnees.etiquette
+    };
+}
+
+function appliquer(bibli) {
+    etages = bibli.etages;
+
+    if (typeof bibli.etiquette === "string") {
+        etiquette = bibli.etiquette;
+        localStorage.setItem(CLE_ETIQUETTE, etiquette);
+    }
+
+    enregistrer();
+    afficher();
+}
+
 function afficher() {
     conteneur.replaceChildren(...etages.map(livres => {
         const etage = document.createElement("div");
