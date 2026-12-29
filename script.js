@@ -1,5 +1,6 @@
 const CLE = "bibliotheque";
 const ECHELLE = 0.8; // pixels à l'écran pour 1 mm
+const TAGS = ["bd", "fantasy", "sci-fi"];
 
 const conteneur = document.getElementById("etageres");
 const fiche = document.getElementById("fiche");
@@ -129,12 +130,7 @@ function listeTags(livre) {
 }
 
 function actualiserTags() {
-    const tous = [...new Set(etages.flat().flatMap(listeTags))].sort();
-
-    // oublie les tags qui n'existent plus
-    selectionTags.forEach(t => {
-        if (!tous.includes(t)) selectionTags.delete(t);
-    });
+    const tous = TAGS;
 
     barreTags.replaceChildren(...[null, ...tous].map(tag => {
         const bouton = document.createElement("button");
@@ -182,8 +178,9 @@ function afficher() {
         etage.className = "etage";
         etage.append(...livres.map(creerLivre));
         return etage;
-        actualiserTags();
     }));
+
+    actualiserTags();
 }
 
 
@@ -333,6 +330,30 @@ function montrerApparence(visible) {
     boutonApparence.hidden = visible;
 }
 
+function afficherChoixTags() {
+    const champ = formulaire.elements.tags;
+    const choisis = listeTags({ tags: champ.value });
+    const tous = TAGS;
+
+    document.getElementById("choix-tags").replaceChildren(...tous.map(tag => {
+        const bouton = document.createElement("button");
+        bouton.type = "button";
+        bouton.textContent = tag;
+        bouton.classList.toggle("actif", choisis.includes(tag));
+
+        bouton.onclick = () => {
+            champ.value = (choisis.includes(tag)
+                ? choisis.filter(t => t !== tag)
+                : [...choisis, tag]
+            ).join(", ");
+
+            afficherChoixTags();
+        };
+
+        return bouton;
+    }));
+}
+
 function ouvrirFiche(livre) {
     livreEnCours = livre;
 
@@ -353,6 +374,7 @@ function ouvrirFiche(livre) {
     actualiserApercu();
     montrerApparence(!livre);
     document.getElementById("supprimer").hidden = !livre;
+    afficherChoixTags();
     fiche.showModal();
 }
 
