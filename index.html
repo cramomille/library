@@ -31,7 +31,7 @@
 
     <dialog id="fiche">
         <form autocomplete="off">
-            <label>auteurice <input name="auteur" autocomplete="off"></label>
+            <label>auteurice(s) <input name="auteur" autocomplete="off"></label>
             <label>titre <input name="titre" autocomplete="off"></label>
             <label>année <input name="annee" inputmode="numeric" maxlength="4" autocomplete="off"></label>
 
@@ -39,24 +39,24 @@
                 <label>info affichée
                     <select name="affiche">
                         <option value="titre">titre</option>
-                        <option value="auteur">auteurice</option>
+                        <option value="auteur">auteurice(s)</option>
                     </select>
                 </label>
                 <label>sens du texte
                     <select name="sens">
-                        <option value="bas">de haut en bas</option>
-                        <option value="haut">de bas en haut</option>
+                        <option value="bas">↓</option>
+                        <option value="haut">↑</option>
                     </select>
                 </label>
                 <label>tome <input name="tome" maxlength="4" placeholder="optionnel" autocomplete="off"></label>
                 <label>place du tome
                     <select name="posTome">
-                        <option value="bas">en bas</option>
-                        <option value="haut">en haut</option>
+                        <option value="bas">bas</option>
+                        <option value="haut">haut</option>
                     </select>
                 </label>
-                <label>épaisseur (mm) <input type="number" name="largeur" min="5" max="100" required></label>
-                <label>hauteur (mm) <input type="number" name="hauteur" min="50" max="310" required></label>
+                <label>largeur (mm) <input type="number" name="largeur" min="5" max="150" required></label>
+                <label>hauteur (mm) <input type="number" name="hauteur" min="100" max="350" required></label>
 
                 <div class="encres">
                     <span>couleur</span>
