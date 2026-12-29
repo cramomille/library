@@ -172,48 +172,63 @@ document.getElementById("bouton-tags").onclick = () => {
     }
 };
 
-// ---------- Étiquette ----------
 
-const CLE_ETIQUETTE = "bibliotheque-etiquette";
-const champEtiquette = document.getElementById("etiquette");
-let etiquette = localStorage.getItem(CLE_ETIQUETTE) ?? "étiquette";
+// ---------- Étiquettes ----------
 
-function actualiserPied() {
-    champEtiquette.textContent = etiquette;
-    document.getElementById("compte").textContent = etages.flat().length;
+const CLE_ETIQUETTES = "bibliotheque-etiquettes";
+let etiquettes = JSON.parse(localStorage.getItem(CLE_ETIQUETTES)) ?? [];
+
+function enregistrerEtiquettes() {
+    localStorage.setItem(CLE_ETIQUETTES, JSON.stringify(etiquettes));
 }
 
-champEtiquette.addEventListener("input", () => {
-    etiquette = champEtiquette.textContent.trim();
-    localStorage.setItem(CLE_ETIQUETTE, etiquette);
-});
+function creerPied(i) {
+    const pied = document.createElement("div");
+    pied.className = "pied";
 
-champEtiquette.addEventListener("keydown", e => {
-    if (e.key === "Enter") {
-        e.preventDefault();
-        champEtiquette.blur();
-    }
-});
+    const champ = document.createElement("span");
+    champ.className = "etiquette";
+    champ.contentEditable = "plaintext-only";
+    champ.spellcheck = false;
+    champ.textContent = etiquettes[i] ?? "";
 
-// accepte l'ancien format (étagères seules) et le nouveau
+    champ.addEventListener("input", () => {
+        etiquettes[i] = champ.textContent.trim();
+        enregistrerEtiquettes();
+    });
+
+    champ.addEventListener("keydown", e => {
+        if (e.key === "Enter") {
+            e.preventDefault();
+            champ.blur();
+        }
+    });
+
+    const compte = document.createElement("span");
+    compte.textContent = `, ${etages[i].length} vol.`;
+
+    pied.append(champ, compte);
+    return pied;
+}
+
+// accepte les anciens fichiers et le nouveau format
 function lireBibliotheque(donnees) {
-    const ancien = Array.isArray(donnees);
-    const liste = ancien ? donnees : donnees?.etages;
+    const liste = Array.isArray(donnees) ? donnees : donnees?.etages;
 
     if (!estValide(liste)) return null;
 
     return {
         etages: liste.map(etage => etage.filter(Boolean)),
-        etiquette: ancien ? null : donnees.etiquette
+        etiquettes: donnees.etiquettes ?? null
     };
 }
 
 function appliquer(bibli) {
     etages = bibli.etages;
 
-    if (typeof bibli.etiquette === "string") {
-        etiquette = bibli.etiquette;
-        localStorage.setItem(CLE_ETIQUETTE, etiquette);
+    if (bibli.etiquettes) {
+        etiquettes = bibli.etiquettes;
+        enregistrerEtiquettes();
     }
 
     enregistrer();
@@ -221,11 +236,11 @@ function appliquer(bibli) {
 }
 
 function afficher() {
-    conteneur.replaceChildren(...etages.map(livres => {
+    conteneur.replaceChildren(...etages.flatMap((livres, i) => {
         const etage = document.createElement("div");
         etage.className = "etage";
         etage.append(...livres.map(creerLivre));
-        return etage;
+        return [etage, creerPied(i)];
     }));
 
     actualiserTags();
@@ -311,7 +326,7 @@ function rendreDeplacable(element) {
 function poser(element, x, y) {
     const marge = 10; // tolérance en pixels autour d'une étagère
 
-    const etage = [...conteneur.children].find(e => {
+    const etage = [...conteneur.querySelectorAll(".etage")].find(e => {
         const r = e.getBoundingClientRect();
 
         return x >= r.left - marge && x <= r.right + marge &&
@@ -336,13 +351,14 @@ function poser(element, x, y) {
 function memoriserPositions() {
     const livres = new Map(etages.flat().map(l => [l.id, l]));
 
-    etages = [...conteneur.children].map(etage =>
+    etages = [...conteneur.querySelectorAll(".etage")].map(etage =>
         [...etage.querySelectorAll(":scope > .livre")]
             .map(e => livres.get(e.dataset.id))
             .filter(Boolean)
     );
 
     enregistrer();
+    afficher();
 }
 
 
@@ -494,6 +510,8 @@ document.getElementById("retirer-etage").onclick = () => {
     }
 
     etages.pop();
+    etiquettes.length = etages.length;
+    enregistrerEtiquettes();
     enregistrer();
     afficher();
 };
@@ -506,7 +524,7 @@ document.getElementById("retirer-etage").onclick = () => {
 document.getElementById("exporter").onclick = () => {
     const lien = document.createElement("a");
     lien.href = URL.createObjectURL(
-        new Blob([JSON.stringify(etages)], { type: "application/json" })
+        new Blob([JSON.stringify({ etiquettes, etages })], { type: "application/json" })
     );
     lien.download = "bibliotheque.json";
     lien.click();
@@ -519,16 +537,13 @@ fichier.onchange = async () => {
     if (!fichier.files[0]) return;
 
     try {
-        const donnees = JSON.parse(await fichier.files[0].text());
+        const bibli = lireBibliotheque(JSON.parse(await fichier.files[0].text()));
 
-        if (!estValide(donnees)) throw new Error("format invalide");
+        if (!bibli) throw new Error("format invalide");
 
-        if (confirm("Remplacer la bibliothèque actuelle ?")) {
-            etages = donnees;
-            enregistrer();
-            afficher();
-        }
-    } catch {
+        if (confirm("Remplacer la bibliothèque actuelle ?")) appliquer(bibli);
+    } catch (erreur) {
+        console.error(erreur);
         alert("Ce fichier n'est pas une bibliothèque valide.");
     }
 
@@ -548,19 +563,18 @@ async function demarrer() {
 
         if (reponse.ok) {
             const texte = await reponse.text();
-            const donnees = JSON.parse(texte);
+            const bibli = lireBibliotheque(JSON.parse(texte));
 
             // fichier nouveau ou modifié depuis la dernière visite ?
-            if (estValide(donnees) &&
-                texte !== localStorage.getItem("bibliotheque-git")) {
-
+            if (bibli && texte !== localStorage.getItem("bibliotheque-git")) {
                 const local = localStorage.getItem(CLE);
+                const identique = local === JSON.stringify(bibli.etages) &&
+                    (!bibli.etiquettes ||
+                     JSON.stringify(bibli.etiquettes) === JSON.stringify(etiquettes));
 
-                if (local === null || local === JSON.stringify(donnees) ||
+                if (local === null || identique ||
                     confirm("La bibliothèque GitHub a changé. Remplacer celle de cet appareil ?")) {
-                    etages = donnees;
-                    enregistrer();
-                    afficher();
+                    appliquer(bibli);
                 }
 
                 localStorage.setItem("bibliotheque-git", texte);

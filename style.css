@@ -232,20 +232,24 @@ dialog textarea {
     flex: 1;
 }
 
-#pied {
-    margin-top: -10px;
-    text-align: left;
+.etage {
+    margin-bottom: 4px;
+}
+
+.pied {
+    margin-bottom: 20px;
+    text-align: right;
     color: #9d9d9c;
 }
 
-#etiquette {
+.etiquette {
     outline: none;
 }
 
-#etiquette:focus {
+.etiquette:focus {
     color: #e84250;
 }
 
-#etiquette:empty::before {
+.etiquette:empty::before {
     content: "étiquette";
 }
