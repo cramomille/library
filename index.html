@@ -1,11 +1,59 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>library</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>library</title>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <h1>fifrelin's library</h1>
+
+    <h1>fifrelin's library</h1>
+
+    <div id="actions">
+        <button type="button" id="ajouter">+ livre</button>
+        <button type="button" id="ajouter-etage">+ étage</button>
+        <button type="button" id="retirer-etage">− étage</button>
+        <button type="button" id="exporter">exporter</button>
+        <button type="button" id="importer">importer</button>
+        <input type="file" id="fichier" accept=".json" hidden>
+    </div>
+
+    <div id="etageres"></div>
+
+    <dialog id="fiche">
+        <form>
+            <label>titre <input name="titre" maxlength="80"></label>
+            <label>sens
+                <select name="sens">
+                    <option value="bas">de haut en bas</option>
+                    <option value="haut">de bas en haut</option>
+                </select>
+            </label>
+            <label>tome <input name="tome" maxlength="4"></label>
+            <label>place du tome
+                <select name="posTome">
+                    <option value="bas">en bas</option>
+                    <option value="haut">en haut</option>
+                </select>
+            </label>
+            <label>couleur <input type="color" name="couleur"></label>
+            <label>largeur <input type="range" name="largeur" min="16" max="80"></label>
+            <label>hauteur <input type="range" name="hauteur" min="90" max="220"></label>
+
+            <div class="boutons">
+                <button type="button" id="supprimer">supprimer</button>
+                <button type="button" id="annuler">annuler</button>
+                <button type="submit">enregistrer</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js"></script>
+    <script src="script.js"></script>
+
 </body>
+
 </html>

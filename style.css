@@ -1,0 +1,122 @@
+@font-face {
+    font-family: "Consolas";
+    src: url("public/font/CONSOLA.TTF") format("truetype");
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 10px;
+}
+
+body {
+    max-width: 1440px; /* 3 x la page faraway */
+    margin: 0 auto;
+    padding: 20px 10px;
+    font-family: "Consolas", monospace;
+    font-size: 10px;
+}
+
+h1 {
+    margin: 0 0 20px;
+    font-size: 22px;
+    font-weight: normal;
+    color: #9d9d9c;
+}
+
+button, input, select {
+    font-family: inherit;
+}
+
+button {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    color: #9d9d9c;
+}
+
+button:hover {
+    color: #e84250;
+}
+
+#actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.etage {
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 240px;
+    padding: 0 4px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #9d9d9c;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.livre {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    padding: 6px 0;
+    border-radius: 2px;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}
+
+button.livre:hover {
+    filter: brightness(1.08);
+}
+
+.titre {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    writing-mode: vertical-rl;
+    white-space: nowrap;
+    text-align: center;
+    font-size: 11px;
+}
+
+.titre.haut {
+    transform: rotate(180deg);
+}
+
+.tome.haut {
+    order: -1;
+}
+
+dialog {
+    border: 1px solid #ddd;
+    padding: 20px;
+    width: min(90vw, 300px);
+    font-size: 12px;
+}
+
+dialog label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+dialog input, dialog select {
+    width: 60%;
+    font-size: 16px;
+}
+
+.boutons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
