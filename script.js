@@ -1,4 +1,5 @@
 const CLE = "bibliotheque";
+const ECHELLE = 0.8; // pixels à l'écran pour 1 mm
 
 const conteneur = document.getElementById("etageres");
 const fiche = document.getElementById("fiche");
@@ -13,7 +14,10 @@ let livreEnCours = null; // null = nouveau livre
 
 function charger() {
     const donnees = JSON.parse(localStorage.getItem(CLE));
-    return Array.isArray(donnees) ? donnees : [[], [], [], []];
+
+    return Array.isArray(donnees)
+        ? donnees.map(etage => etage.filter(Boolean))
+        : [[], [], [], []];
 }
 
 function enregistrer() {
@@ -29,12 +33,12 @@ function couleurTexte(hex) {
 }
 
 function creerLivre(livre) {
-    const element = document.createElement("button");
-    element.type = "button";
+    const element = document.createElement("div");
+    element.tabIndex = 0;
     element.className = "livre";
     element.dataset.id = livre.id;
-    element.style.width = `${livre.largeur}px`;
-    element.style.height = `${livre.hauteur}px`;
+    element.style.width = `${livre.largeur * ECHELLE}px`;
+    element.style.height = `${livre.hauteur * ECHELLE}px`;
     element.style.background = livre.couleur;
     element.style.color = couleurTexte(livre.couleur);
 
@@ -48,6 +52,12 @@ function creerLivre(livre) {
 
     element.append(titre, tome);
     element.addEventListener("click", () => ouvrirFiche(livre));
+    element.addEventListener("keydown", e => {
+        if (e.key === "Enter") {
+            e.preventDefault();
+            ouvrirFiche(livre);
+        }
+    });
 
     return element;
 }
@@ -60,9 +70,13 @@ function afficher() {
 
         new Sortable(etage, {
             group: "livres",
+            draggable: ".livre",
             animation: 150,
             delay: 200,              // appui long sur téléphone
             delayOnTouchOnly: true,
+            forceFallback: true,
+            fallbackOnBody: true,
+            fallbackTolerance: 5,
             onEnd: memoriserPositions
         });
 
@@ -74,7 +88,9 @@ function memoriserPositions() {
     const livres = new Map(etages.flat().map(l => [l.id, l]));
 
     etages = [...conteneur.children].map(etage =>
-        [...etage.children].map(e => livres.get(e.dataset.id))
+        [...etage.querySelectorAll(":scope > .livre")]
+            .map(e => livres.get(e.dataset.id))
+            .filter(Boolean)
     );
 
     enregistrer();
@@ -88,7 +104,7 @@ function ouvrirFiche(livre) {
 
     const valeurs = livre ?? {
         titre: "", sens: "bas", tome: "", posTome: "bas",
-        couleur: "#e84250", largeur: 32, hauteur: 170
+        couleur: "#e84250", largeur: 20, hauteur: 200
     };
 
     champs.forEach(nom => formulaire.elements[nom].value = valeurs[nom]);
@@ -148,6 +164,9 @@ document.getElementById("retirer-etage").onclick = () => {
     afficher();
 };
 
+
+// ---------- Exporter / importer ----------
+
 document.getElementById("exporter").onclick = () => {
     const lien = document.createElement("a");
     lien.href = URL.createObjectURL(
@@ -184,4 +203,45 @@ fichier.onchange = async () => {
     fichier.value = "";
 };
 
-afficher();
+// ---------- Démarrage ----------
+
+async function demarrer() {
+    afficher();
+
+    try {
+        const reponse = await fetch("bibliotheque.json", { cache: "no-store" });
+
+        if (reponse.ok) {
+            const texte = await reponse.text();
+            const donnees = JSON.parse(texte);
+
+            // fichier nouveau ou modifié depuis la dernière visite ?
+            if (texte !== localStorage.getItem("bibliotheque-git")) {
+                const local = localStorage.getItem(CLE);
+
+                if (local === null || local === JSON.stringify(donnees) ||
+                    confirm("La bibliothèque GitHub a changé. Remplacer celle de cet appareil ?")) {
+                    etages = donnees;
+                    enregistrer();
+                    afficher();
+                }
+
+                localStorage.setItem("bibliotheque-git", texte);
+            }
+            return;
+        }
+    } catch (erreur) {
+        console.error(erreur);
+    }
+
+    // ni fichier GitHub, ni bibliothèque sur cet appareil
+    if (localStorage.getItem(CLE) === null) {
+        const invite = document.createElement("button");
+        invite.id = "invite";
+        invite.textContent = "ouvrir un fichier de bibliothèque";
+        invite.onclick = () => fichier.click();
+        conteneur.before(invite);
+    }
+}
+
+demarrer();
