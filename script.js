@@ -1,20 +1,39 @@
-const CLE = "bibliotheque";
-const ECHELLE = 0.8; // pixels à l'écran pour 1 mm
-const TAGS = ["bd", "fantasy", "sci-fi"];
+// ==================================================
+// RÉGLAGES
+// ==================================================
+
+const CLE = "bibliotheque";                          // étagères et livres
+const CLE_ETIQUETTES = "bibliotheque-etiquettes";
+const CLE_GIT = "bibliotheque-git";                  // dernier fichier GitHub lu
+const ECHELLE = 0.8;                                 // pixels à l'écran pour 1 mm
+const TAGS = ["bd", "fantasy", "sci-fi"];            // en minuscules
+
+const CHAMPS_INFOS = ["auteur", "titre", "annee", "tags", "commentaire"];
+const CHAMPS_APPARENCE = ["affiche", "sens", "tome", "posTome", "largeur", "hauteur"];
+
+
+// ==================================================
+// ÉLÉMENTS DE LA PAGE
+// ==================================================
 
 const conteneur = document.getElementById("etageres");
+const barreTags = document.getElementById("tags");
 const fiche = document.getElementById("fiche");
 const formulaire = fiche.querySelector("form");
-const fichier = document.getElementById("fichier");
 const apparence = document.getElementById("apparence");
 const boutonApparence = document.getElementById("modifier-apparence");
+const fichier = document.getElementById("fichier");
 
-const champsInfos = ["auteur", "titre", "annee", "tags", "commentaire"];
-const champsApparence = ["affiche", "sens", "tome", "posTome", "largeur", "hauteur"];
 
-let etages = charger();
-let livreEnCours = null; // null = nouveau livre
-let glissement = false;
+// ==================================================
+// ÉTAT
+// ==================================================
+
+let etages = charger();                              // une liste de livres par étage
+let etiquettes = JSON.parse(localStorage.getItem(CLE_ETIQUETTES)) ?? [];
+let livreEnCours = null;                             // null = nouveau livre
+let glissement = false;                              // un livre est en main
+const selectionTags = new Set();                     // vide = "all"
 
 
 // ==================================================
@@ -29,6 +48,7 @@ function estValide(donnees) {
 function charger() {
     const donnees = JSON.parse(localStorage.getItem(CLE));
 
+    // bibliothèque enregistrée, sinon quatre étages vides
     return estValide(donnees)
         ? donnees.map(etage => etage.filter(Boolean))
         : [[], [], [], []];
@@ -37,6 +57,35 @@ function charger() {
 function enregistrer() {
     localStorage.setItem(CLE, JSON.stringify(etages));
     document.getElementById("invite")?.remove();
+}
+
+function enregistrerEtiquettes() {
+    localStorage.setItem(CLE_ETIQUETTES, JSON.stringify(etiquettes));
+}
+
+// accepte les anciens fichiers (étages seuls) et le format actuel
+function lireBibliotheque(donnees) {
+    const liste = Array.isArray(donnees) ? donnees : donnees?.etages;
+
+    if (!estValide(liste)) return null;
+
+    return {
+        etages: liste.map(etage => etage.filter(Boolean)),
+        etiquettes: donnees.etiquettes ?? null
+    };
+}
+
+// remplace la bibliothèque de l'appareil
+function appliquer(bibli) {
+    etages = bibli.etages;
+
+    if (bibli.etiquettes) {
+        etiquettes = bibli.etiquettes;
+        enregistrerEtiquettes();
+    }
+
+    enregistrer();
+    afficher();
 }
 
 
@@ -51,6 +100,7 @@ function cmjnVersHex([c, m, j, n]) {
         .join("");
 }
 
+// sert aux livres créés avant la saisie en CMJN
 function hexVersCmjn(hex) {
     const rvb = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);
     const n = 1 - Math.max(...rvb);
@@ -61,6 +111,7 @@ function hexVersCmjn(hex) {
     ];
 }
 
+// couleur moyenne d'un dégradé
 function melanger(a, b) {
     return "#" + [1, 3, 5]
         .map(i => Math.round(
@@ -69,9 +120,132 @@ function melanger(a, b) {
         .join("");
 }
 
+// texte sombre sur fond clair, blanc sur fond foncé
 function couleurTexte(hex) {
     const [r, v, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
     return 0.299 * r + 0.587 * v + 0.114 * b > 150 ? "#222" : "#fff";
+}
+
+
+// ==================================================
+// TAGS
+// ==================================================
+
+function listeTags(livre) {
+    return (livre.tags ?? "")
+        .split(",")
+        .map(t => t.trim().toLowerCase())
+        .filter(Boolean);
+}
+
+// le livre possède-t-il tous les tags sélectionnés ?
+function correspond(livre) {
+    const tags = listeTags(livre);
+    return [...selectionTags].every(t => tags.includes(t));
+}
+
+function actualiserTags() {
+    // boutons : "all" puis les tags
+    barreTags.replaceChildren(...[null, ...TAGS].map(tag => {
+        const bouton = document.createElement("button");
+        bouton.type = "button";
+        bouton.textContent = tag ?? "all";
+
+        const actif = tag ? selectionTags.has(tag) : selectionTags.size === 0;
+        bouton.classList.toggle("actif", actif);
+
+        bouton.onclick = () => {
+            if (!tag) selectionTags.clear();
+            else if (selectionTags.has(tag)) selectionTags.delete(tag);
+            else selectionTags.add(tag);
+
+            actualiserTags();
+        };
+
+        return bouton;
+    }));
+
+    // grise les livres qui ne correspondent pas
+    const livres = new Map(etages.flat().map(l => [l.id, l]));
+
+    conteneur.querySelectorAll(".livre").forEach(element => {
+        element.classList.toggle("grise", !correspond(livres.get(element.dataset.id)));
+    });
+
+    actualiserComptes();
+}
+
+
+// ==================================================
+// ÉTIQUETTES ET COMPTES
+// ==================================================
+
+// écrire "null" dans une étiquette la masque
+function estMasquee(i) {
+    return (etiquettes[i] ?? "").toLowerCase() === "null";
+}
+
+function creerPied(i) {
+    const pied = document.createElement("div");
+    pied.className = "pied";
+
+    if (estMasquee(i)) {
+        pied.classList.add("masque");
+
+        // cliquer à cet endroit fait revenir l'étiquette
+        pied.onclick = () => {
+            etiquettes[i] = "";
+            enregistrerEtiquettes();
+            afficher();
+        };
+
+        return pied;
+    }
+
+    const champ = document.createElement("span");
+    champ.className = "etiquette";
+    champ.contentEditable = "plaintext-only";
+    champ.spellcheck = false;
+    champ.textContent = etiquettes[i] ?? "";
+
+    champ.addEventListener("input", () => {
+        etiquettes[i] = champ.textContent.trim();
+        enregistrerEtiquettes();
+    });
+
+    champ.addEventListener("keydown", e => {
+        if (e.key === "Enter") {
+            e.preventDefault();
+            champ.blur();
+        }
+    });
+
+    champ.addEventListener("blur", () => {
+        if (estMasquee(i)) afficher();
+    });
+
+    const compte = document.createElement("span");   // rempli par actualiserComptes
+
+    pied.append(champ, compte);
+    return pied;
+}
+
+function actualiserComptes() {
+    conteneur.querySelectorAll(".pied").forEach((pied, i) => {
+        if (pied.classList.contains("masque")) return;
+
+        // cet étage + les étages sans étiquette juste en dessous
+        const livres = [...etages[i]];
+        for (let j = i + 1; j < etages.length && estMasquee(j); j++) {
+            livres.push(...etages[j]);
+        }
+
+        const choisis = livres.filter(correspond).length;
+
+        pied.lastElementChild.textContent = selectionTags.size > 0
+            ? `, ${choisis} / ${livres.length} vol.`
+            : `, ${livres.length} vol.`;
+    });
 }
 
 
@@ -102,6 +276,7 @@ function creerLivre(livre) {
     element.append(titre, tome);
 
     element.addEventListener("click", () => {
+        // pas de fiche à la fin d'un déplacement
         if (!element.dataset.deplace) ouvrirFiche(livre);
     });
 
@@ -117,149 +292,7 @@ function creerLivre(livre) {
     return element;
 }
 
-// ---------- Tags ----------
-
-const barreTags = document.getElementById("tags");
-const selectionTags = new Set();
-
-function listeTags(livre) {
-    return (livre.tags ?? "")
-        .split(",")
-        .map(t => t.trim().toLowerCase())
-        .filter(Boolean);
-}
-
-function actualiserTags() {
-    const tous = TAGS;
-
-    barreTags.replaceChildren(...[null, ...tous].map(tag => {
-        const bouton = document.createElement("button");
-        bouton.type = "button";
-        bouton.textContent = tag ?? "all";
-
-        const actif = tag ? selectionTags.has(tag) : selectionTags.size === 0;
-        bouton.classList.toggle("actif", actif);
-
-        bouton.onclick = () => {
-            if (!tag) selectionTags.clear();
-            else if (selectionTags.has(tag)) selectionTags.delete(tag);
-            else selectionTags.add(tag);
-
-            actualiserTags();
-        };
-
-        return bouton;
-    }));
-
-    const livres = new Map(etages.flat().map(l => [l.id, l]));
-
-    conteneur.querySelectorAll(".livre").forEach(element => {
-        const tags = listeTags(livres.get(element.dataset.id));
-
-        element.classList.toggle(
-            "grise",
-            ![...selectionTags].every(t => tags.includes(t))
-        );
-    });
-}
-
-document.getElementById("bouton-tags").onclick = () => {
-    barreTags.hidden = !barreTags.hidden;
-
-    if (barreTags.hidden) {
-        selectionTags.clear();
-        actualiserTags();
-    }
-};
-
-
-// ---------- Étiquettes ----------
-
-const CLE_ETIQUETTES = "bibliotheque-etiquettes";
-let etiquettes = JSON.parse(localStorage.getItem(CLE_ETIQUETTES)) ?? [];
-
-function enregistrerEtiquettes() {
-    localStorage.setItem(CLE_ETIQUETTES, JSON.stringify(etiquettes));
-}
-
-function estMasquee(i) {
-    return (etiquettes[i] ?? "").toLowerCase() === "null";
-}
-
-function creerPied(i) {
-    const pied = document.createElement("div");
-    pied.className = "pied";
-
-    if (estMasquee(i)) {
-        pied.classList.add("masque");
-        pied.onclick = () => {          // cliquer à cet endroit la fait revenir
-            etiquettes[i] = "";
-            enregistrerEtiquettes();
-            afficher();
-        };
-        return pied;
-    }
-
-    const champ = document.createElement("span");
-    champ.className = "etiquette";
-    champ.contentEditable = "plaintext-only";
-    champ.spellcheck = false;
-    champ.textContent = etiquettes[i] ?? "";
-
-    champ.addEventListener("input", () => {
-        etiquettes[i] = champ.textContent.trim();
-        enregistrerEtiquettes();
-    });
-
-    champ.addEventListener("keydown", e => {
-        if (e.key === "Enter") {
-            e.preventDefault();
-            champ.blur();
-        }
-    });
-
-    champ.addEventListener("blur", () => {
-        if (estMasquee(i)) afficher();
-    });
-
-    // cette étagère + les étagères sans étiquette juste en dessous
-    let total = etages[i].length;
-    for (let j = i + 1; j < etages.length && estMasquee(j); j++) {
-        total += etages[j].length;
-}
-
-    const compte = document.createElement("span");
-    compte.textContent = `, ${total} vol.`;
-
-    pied.append(champ, compte);
-    return pied;
-}
-
-// accepte les anciens fichiers et le nouveau format
-function lireBibliotheque(donnees) {
-    const liste = Array.isArray(donnees) ? donnees : donnees?.etages;
-
-    if (!estValide(liste)) return null;
-
-    return {
-        etages: liste.map(etage => etage.filter(Boolean)),
-        etiquettes: donnees.etiquettes ?? null
-    };
-}
-
-function appliquer(bibli) {
-    etages = bibli.etages;
-
-    if (bibli.etiquettes) {
-        etiquettes = bibli.etiquettes;
-        enregistrerEtiquettes();
-    }
-
-    enregistrer();
-    afficher();
-}
-
-// une planche sous chaque rangée de livres
+// une planche sous chaque rangée (un étage peut en avoir plusieurs sur téléphone)
 function tracerPlanches() {
     conteneur.querySelectorAll(".etage").forEach(etage => {
         etage.querySelectorAll(".planche").forEach(p => p.remove());
@@ -276,13 +309,13 @@ function tracerPlanches() {
     });
 }
 
-window.addEventListener("resize", tracerPlanches);
-
+// reconstruit toute la bibliothèque
 function afficher() {
     conteneur.replaceChildren(...etages.flatMap((livres, i) => {
         const etage = document.createElement("div");
         etage.className = "etage";
         etage.append(...livres.map(creerLivre));
+
         return [etage, creerPied(i)];
     }));
 
@@ -292,23 +325,25 @@ function afficher() {
 
 
 // ==================================================
-// DÉPLACEMENT
+// DÉPLACEMENT DES LIVRES
 // ==================================================
-
-// empêche la page de défiler pendant qu'on tient un livre
-document.addEventListener("touchmove", e => {
-    if (glissement) e.preventDefault();
-}, { passive: false });
 
 function rendreDeplacable(element) {
     element.addEventListener("contextmenu", e => e.preventDefault());
+    element.addEventListener("dragstart", e => e.preventDefault());
 
     element.addEventListener("pointerdown", depart => {
         if (depart.button !== 0 || !depart.isPrimary) return;
 
+        // à la souris : pas de sélection de texte
+        if (depart.pointerType === "mouse") {
+            depart.preventDefault();
+            window.getSelection().removeAllRanges();
+        }
+
         const tactile = depart.pointerType === "touch";
         const rect = element.getBoundingClientRect();
-        let copie = null;
+        let copie = null;                            // le livre qui suit le pointeur
         let attente = null;
 
         function commencer(x, y) {
@@ -333,7 +368,7 @@ function rendreDeplacable(element) {
             );
 
             if (copie) suivre(e.clientX, e.clientY);
-            else if (tactile && distance > 10) terminer();
+            else if (tactile && distance > 10) terminer();   // on fait défiler la page
             else if (!tactile && distance > 5) commencer(e.clientX, e.clientY);
         }
 
@@ -368,7 +403,7 @@ function rendreDeplacable(element) {
 }
 
 function poser(element, x, y) {
-    const marge = 10; // tolérance en pixels autour d'une étagère
+    const marge = 10;                                // tolérance en pixels
 
     const etage = [...conteneur.querySelectorAll(".etage")].find(e => {
         const r = e.getBoundingClientRect();
@@ -377,16 +412,18 @@ function poser(element, x, y) {
                y >= r.top - marge && y <= r.bottom + marge;
     });
 
-    // lâché hors des étagères : le livre reste à sa place
+    // lâché hors des étages : le livre reste à sa place
     if (!etage) return;
 
     const autres = [...etage.querySelectorAll(":scope > .livre")]
         .filter(l => l !== element);
 
+    // rangée visée (utile sur téléphone)
     const basDe = l => Math.round(l.getBoundingClientRect().bottom);
     const rangees = [...new Set(autres.map(basDe))].sort((a, b) => a - b);
     const rangee = rangees.find(b => y <= b + 7) ?? rangees.at(-1);
 
+    // premier livre situé après le pointeur
     const suivant = autres.find(l => {
         const r = l.getBoundingClientRect();
 
@@ -398,6 +435,7 @@ function poser(element, x, y) {
     memoriserPositions();
 }
 
+// relit l'ordre des livres dans la page et l'enregistre
 function memoriserPositions() {
     const livres = new Map(etages.flat().map(l => [l.id, l]));
 
@@ -416,6 +454,7 @@ function memoriserPositions() {
 // FICHE D'UN LIVRE
 // ==================================================
 
+// numero : 1 = couleur principale, 2 = fin du dégradé
 function lireEncres(numero) {
     return ["c", "m", "j", "n"].map(e =>
         Number(formulaire.elements[e + numero].value)
@@ -425,6 +464,12 @@ function lireEncres(numero) {
 function remplirEncres(numero, valeurs) {
     ["c", "m", "j", "n"].forEach((e, i) =>
         formulaire.elements[e + numero].value = valeurs[i]
+    );
+}
+
+function lireChamps(noms) {
+    return Object.fromEntries(
+        noms.map(nom => [nom, formulaire.elements[nom].value])
     );
 }
 
@@ -440,16 +485,15 @@ function actualiserApercu() {
 
 function montrerApparence(visible) {
     apparence.hidden = !visible;
-    apparence.disabled = !visible;
+    apparence.disabled = !visible;                   // champs ignorés si masqués
     boutonApparence.hidden = visible;
 }
 
 function afficherChoixTags() {
     const champ = formulaire.elements.tags;
     const choisis = listeTags({ tags: champ.value });
-    const tous = TAGS;
 
-    document.getElementById("choix-tags").replaceChildren(...tous.map(tag => {
+    document.getElementById("choix-tags").replaceChildren(...TAGS.map(tag => {
         const bouton = document.createElement("button");
         bouton.type = "button";
         bouton.textContent = tag;
@@ -468,6 +512,7 @@ function afficherChoixTags() {
     }));
 }
 
+// livre = null pour un nouveau livre
 function ouvrirFiche(livre) {
     livreEnCours = livre;
 
@@ -476,7 +521,7 @@ function ouvrirFiche(livre) {
         largeur: 20, hauteur: 200, ...livre
     };
 
-    [...champsInfos, ...champsApparence].forEach(nom =>
+    [...CHAMPS_INFOS, ...CHAMPS_APPARENCE].forEach(nom =>
         formulaire.elements[nom].value = valeurs[nom] ?? ""
     );
 
@@ -486,27 +531,21 @@ function ouvrirFiche(livre) {
     formulaire.elements.degrade.checked = Boolean(valeurs.couleur2);
 
     actualiserApercu();
+    afficherChoixTags();
     montrerApparence(!livre);
     document.getElementById("supprimer").hidden = !livre;
-    afficherChoixTags();
     fiche.showModal();
 }
 
-function lireChamps(noms) {
-    return Object.fromEntries(
-        noms.map(nom => [nom, formulaire.elements[nom].value])
-    );
-}
-
-formulaire.addEventListener("submit", evenement => {
+function enregistrerFiche(evenement) {
     evenement.preventDefault();
 
-    const saisie = lireChamps(champsInfos);
+    const saisie = lireChamps(CHAMPS_INFOS);
 
     if (!apparence.disabled) {
         const degrade = formulaire.elements.degrade.checked;
 
-        Object.assign(saisie, lireChamps(champsApparence), {
+        Object.assign(saisie, lireChamps(CHAMPS_APPARENCE), {
             cmjn: lireEncres(1),
             cmjn2: lireEncres(2),
             couleur: cmjnVersHex(lireEncres(1)),
@@ -517,6 +556,7 @@ formulaire.addEventListener("submit", evenement => {
     if (livreEnCours) {
         Object.assign(livreEnCours, saisie);
     } else {
+        // nouveau livre : ajouté au premier étage
         const id = Date.now().toString(36) + Math.random().toString(36).slice(2);
         etages[0].push({ id, ...saisie });
     }
@@ -524,26 +564,63 @@ formulaire.addEventListener("submit", evenement => {
     enregistrer();
     afficher();
     fiche.close();
-});
+}
 
-apparence.addEventListener("input", actualiserApercu);
-boutonApparence.onclick = () => montrerApparence(true);
-
-document.getElementById("supprimer").onclick = () => {
+function supprimerLivre() {
     if (!confirm("Supprimer ce livre ?")) return;
 
     etages = etages.map(livres => livres.filter(l => l !== livreEnCours));
     enregistrer();
     afficher();
     fiche.close();
+}
+
+
+// ==================================================
+// EXPORTER / IMPORTER
+// ==================================================
+
+function exporter() {
+    const lien = document.createElement("a");
+    lien.href = URL.createObjectURL(
+        new Blob([JSON.stringify({ etiquettes, etages })], { type: "application/json" })
+    );
+    lien.download = "bibliotheque.json";
+    lien.click();
+    URL.revokeObjectURL(lien.href);
+}
+
+async function importer() {
+    if (!fichier.files[0]) return;
+
+    try {
+        const bibli = lireBibliotheque(JSON.parse(await fichier.files[0].text()));
+
+        if (!bibli) throw new Error("format invalide");
+
+        if (confirm("Remplacer la bibliothèque actuelle ?")) appliquer(bibli);
+    } catch (erreur) {
+        console.error(erreur);
+        alert("Ce fichier n'est pas une bibliothèque valide.");
+    }
+
+    fichier.value = "";                              // permet de réimporter le même fichier
+}
+
+
+// ==================================================
+// BOUTONS ET ÉVÉNEMENTS
+// ==================================================
+
+document.getElementById("bouton-tags").onclick = () => {
+    barreTags.hidden = !barreTags.hidden;
+
+    // fermer la barre annule le filtre
+    if (barreTags.hidden) {
+        selectionTags.clear();
+        actualiserTags();
+    }
 };
-
-document.getElementById("annuler").onclick = () => fiche.close();
-
-
-// ==================================================
-// BOUTONS
-// ==================================================
 
 document.getElementById("ajouter").onclick = () => ouvrirFiche(null);
 
@@ -566,39 +643,22 @@ document.getElementById("retirer-etage").onclick = () => {
     afficher();
 };
 
-
-// ==================================================
-// EXPORTER / IMPORTER
-// ==================================================
-
-document.getElementById("exporter").onclick = () => {
-    const lien = document.createElement("a");
-    lien.href = URL.createObjectURL(
-        new Blob([JSON.stringify({ etiquettes, etages })], { type: "application/json" })
-    );
-    lien.download = "bibliotheque.json";
-    lien.click();
-    URL.revokeObjectURL(lien.href);
-};
-
+document.getElementById("exporter").onclick = exporter;
 document.getElementById("importer").onclick = () => fichier.click();
+fichier.onchange = importer;
 
-fichier.onchange = async () => {
-    if (!fichier.files[0]) return;
+formulaire.addEventListener("submit", enregistrerFiche);
+apparence.addEventListener("input", actualiserApercu);
+boutonApparence.onclick = () => montrerApparence(true);
+document.getElementById("supprimer").onclick = supprimerLivre;
+document.getElementById("annuler").onclick = () => fiche.close();
 
-    try {
-        const bibli = lireBibliotheque(JSON.parse(await fichier.files[0].text()));
+window.addEventListener("resize", tracerPlanches);
 
-        if (!bibli) throw new Error("format invalide");
-
-        if (confirm("Remplacer la bibliothèque actuelle ?")) appliquer(bibli);
-    } catch (erreur) {
-        console.error(erreur);
-        alert("Ce fichier n'est pas une bibliothèque valide.");
-    }
-
-    fichier.value = "";
-};
+// empêche la page de défiler pendant qu'on tient un livre
+document.addEventListener("touchmove", e => {
+    if (glissement) e.preventDefault();
+}, { passive: false });
 
 
 // ==================================================
@@ -615,8 +675,8 @@ async function demarrer() {
             const texte = await reponse.text();
             const bibli = lireBibliotheque(JSON.parse(texte));
 
-            // fichier nouveau ou modifié depuis la dernière visite ?
-            if (bibli && texte !== localStorage.getItem("bibliotheque-git")) {
+            // fichier GitHub nouveau ou modifié depuis la dernière visite ?
+            if (bibli && texte !== localStorage.getItem(CLE_GIT)) {
                 const local = localStorage.getItem(CLE);
                 const identique = local === JSON.stringify(bibli.etages) &&
                     (!bibli.etiquettes ||
@@ -627,7 +687,7 @@ async function demarrer() {
                     appliquer(bibli);
                 }
 
-                localStorage.setItem("bibliotheque-git", texte);
+                localStorage.setItem(CLE_GIT, texte);
             }
             return;
         }
