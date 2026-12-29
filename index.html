@@ -24,24 +24,60 @@
     <div id="etageres"></div>
 
     <dialog id="fiche">
-        <form>
-            <label>titre <input name="titre" maxlength="80"></label>
-            <label>sens
-                <select name="sens">
-                    <option value="bas">de haut en bas</option>
-                    <option value="haut">de bas en haut</option>
-                </select>
+        <form autocomplete="off">
+            <label>auteurice <input name="auteur" autocomplete="off"></label>
+            <label>titre <input name="titre" autocomplete="off"></label>
+            <label>année <input name="annee" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+
+            <fieldset id="apparence">
+                <label>info affichée
+                    <select name="affiche">
+                        <option value="titre">titre</option>
+                        <option value="auteur">auteurice</option>
+                    </select>
+                </label>
+                <label>sens du texte
+                    <select name="sens">
+                        <option value="bas">de haut en bas</option>
+                        <option value="haut">de bas en haut</option>
+                    </select>
+                </label>
+                <label>tome <input name="tome" maxlength="4" placeholder="optionnel" autocomplete="off"></label>
+                <label>place du tome
+                    <select name="posTome">
+                        <option value="bas">en bas</option>
+                        <option value="haut">en haut</option>
+                    </select>
+                </label>
+                <label>épaisseur (mm) <input type="number" name="largeur" min="5" max="100" required></label>
+                <label>hauteur (mm) <input type="number" name="hauteur" min="50" max="310" required></label>
+
+                <div class="encres">
+                    <span>couleur</span>
+                    <label>C <input type="number" name="c1" min="0" max="100" required></label>
+                    <label>M <input type="number" name="m1" min="0" max="100" required></label>
+                    <label>J <input type="number" name="j1" min="0" max="100" required></label>
+                    <label>N <input type="number" name="n1" min="0" max="100" required></label>
+                </div>
+
+                <label>dégradé <input type="checkbox" name="degrade"></label>
+
+                <div class="encres" id="seconde">
+                    <span>vers</span>
+                    <label>C <input type="number" name="c2" min="0" max="100"></label>
+                    <label>M <input type="number" name="m2" min="0" max="100"></label>
+                    <label>J <input type="number" name="j2" min="0" max="100"></label>
+                    <label>N <input type="number" name="n2" min="0" max="100"></label>
+                </div>
+
+                <div id="apercu"></div>
+            </fieldset>
+
+            <label class="commentaire">commentaire
+                <textarea name="commentaire" rows="4" autocomplete="off"></textarea>
             </label>
-            <label>tome <input name="tome" maxlength="4"></label>
-            <label>place du tome
-                <select name="posTome">
-                    <option value="bas">en bas</option>
-                    <option value="haut">en haut</option>
-                </select>
-            </label>
-            <label>couleur <input type="color" name="couleur"></label>
-            <label>épaisseur (mm) <input type="number" name="largeur" min="5" max="100" step="1" inputmode="numeric" required></label>
-            <label>hauteur (mm) <input type="number" name="hauteur" min="50" max="310" step="1" inputmode="numeric" required></label>
+
+            <button type="button" id="modifier-apparence">apparence</button>
 
             <div class="boutons">
                 <button type="button" id="supprimer">supprimer</button>

@@ -4,33 +4,79 @@ const ECHELLE = 0.8; // pixels à l'écran pour 1 mm
 const conteneur = document.getElementById("etageres");
 const fiche = document.getElementById("fiche");
 const formulaire = fiche.querySelector("form");
-const champs = ["titre", "sens", "tome", "posTome", "couleur", "largeur", "hauteur"];
+const fichier = document.getElementById("fichier");
+const apparence = document.getElementById("apparence");
+const boutonApparence = document.getElementById("modifier-apparence");
+
+const champsInfos = ["auteur", "titre", "annee", "commentaire"];
+const champsApparence = ["affiche", "sens", "tome", "posTome", "largeur", "hauteur"];
 
 let etages = charger();
 let livreEnCours = null; // null = nouveau livre
+let glissement = false;
 
 
-// ---------- Sauvegarde ----------
+// ==================================================
+// SAUVEGARDE
+// ==================================================
+
+function estValide(donnees) {
+    return Array.isArray(donnees) && donnees.length > 0 &&
+        donnees.every(Array.isArray);
+}
 
 function charger() {
     const donnees = JSON.parse(localStorage.getItem(CLE));
 
-    return Array.isArray(donnees)
+    return estValide(donnees)
         ? donnees.map(etage => etage.filter(Boolean))
         : [[], [], [], []];
 }
 
 function enregistrer() {
     localStorage.setItem(CLE, JSON.stringify(etages));
+    document.getElementById("invite")?.remove();
 }
 
 
-// ---------- Affichage ----------
+// ==================================================
+// COULEURS
+// ==================================================
+
+function cmjnVersHex([c, m, j, n]) {
+    return "#" + [c, m, j]
+        .map(v => Math.round(255 * (1 - v / 100) * (1 - n / 100))
+            .toString(16).padStart(2, "0"))
+        .join("");
+}
+
+function hexVersCmjn(hex) {
+    const rvb = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);
+    const n = 1 - Math.max(...rvb);
+
+    return [
+        ...rvb.map(v => n === 1 ? 0 : Math.round((1 - v - n) / (1 - n) * 100)),
+        Math.round(n * 100)
+    ];
+}
+
+function melanger(a, b) {
+    return "#" + [1, 3, 5]
+        .map(i => Math.round(
+            (parseInt(a.slice(i, i + 2), 16) + parseInt(b.slice(i, i + 2), 16)) / 2
+        ).toString(16).padStart(2, "0"))
+        .join("");
+}
 
 function couleurTexte(hex) {
     const [r, v, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
     return 0.299 * r + 0.587 * v + 0.114 * b > 150 ? "#222" : "#fff";
 }
+
+
+// ==================================================
+// AFFICHAGE
+// ==================================================
 
 function creerLivre(livre) {
     const element = document.createElement("div");
@@ -39,25 +85,33 @@ function creerLivre(livre) {
     element.dataset.id = livre.id;
     element.style.width = `${livre.largeur * ECHELLE}px`;
     element.style.height = `${livre.hauteur * ECHELLE}px`;
-    element.style.background = livre.couleur;
-    element.style.color = couleurTexte(livre.couleur);
+
+    const fin = livre.couleur2 || livre.couleur;
+    element.style.background = `linear-gradient(${livre.couleur}, ${fin})`;
+    element.style.color = couleurTexte(melanger(livre.couleur, fin));
 
     const titre = document.createElement("span");
     titre.className = `titre ${livre.sens}`;
-    titre.textContent = livre.titre;
+    titre.textContent = livre.affiche === "auteur" ? livre.auteur : livre.titre;
 
     const tome = document.createElement("span");
     tome.className = `tome ${livre.posTome}`;
     tome.textContent = livre.tome;
 
     element.append(titre, tome);
-    element.addEventListener("click", () => ouvrirFiche(livre));
+
+    element.addEventListener("click", () => {
+        if (!element.dataset.deplace) ouvrirFiche(livre);
+    });
+
     element.addEventListener("keydown", e => {
         if (e.key === "Enter") {
             e.preventDefault();
             ouvrirFiche(livre);
         }
     });
+
+    rendreDeplacable(element);
 
     return element;
 }
@@ -67,21 +121,110 @@ function afficher() {
         const etage = document.createElement("div");
         etage.className = "etage";
         etage.append(...livres.map(creerLivre));
-
-        new Sortable(etage, {
-            group: "livres",
-            draggable: ".livre",
-            animation: 150,
-            delay: 200,              // appui long sur téléphone
-            delayOnTouchOnly: true,
-            forceFallback: true,
-            fallbackOnBody: true,
-            fallbackTolerance: 5,
-            onEnd: memoriserPositions
-        });
-
         return etage;
     }));
+}
+
+
+// ==================================================
+// DÉPLACEMENT
+// ==================================================
+
+// empêche la page de défiler pendant qu'on tient un livre
+document.addEventListener("touchmove", e => {
+    if (glissement) e.preventDefault();
+}, { passive: false });
+
+function rendreDeplacable(element) {
+    element.addEventListener("contextmenu", e => e.preventDefault());
+
+    element.addEventListener("pointerdown", depart => {
+        if (depart.button !== 0 || !depart.isPrimary) return;
+
+        const tactile = depart.pointerType === "touch";
+        const rect = element.getBoundingClientRect();
+        let copie = null;
+        let attente = null;
+
+        function commencer(x, y) {
+            glissement = true;
+            copie = element.cloneNode(true);
+            Object.assign(copie.style, {
+                position: "fixed", zIndex: 10, margin: 0, pointerEvents: "none"
+            });
+            document.body.appendChild(copie);
+            element.style.visibility = "hidden";
+            suivre(x, y);
+        }
+
+        function suivre(x, y) {
+            copie.style.left = `${x - (depart.clientX - rect.left)}px`;
+            copie.style.top = `${y - (depart.clientY - rect.top)}px`;
+        }
+
+        function bouger(e) {
+            const distance = Math.hypot(
+                e.clientX - depart.clientX, e.clientY - depart.clientY
+            );
+
+            if (copie) suivre(e.clientX, e.clientY);
+            else if (tactile && distance > 10) terminer();
+            else if (!tactile && distance > 5) commencer(e.clientX, e.clientY);
+        }
+
+        function lacher(e) {
+            if (copie) {
+                poser(element, e.clientX, e.clientY);
+                element.dataset.deplace = "oui";
+                setTimeout(() => delete element.dataset.deplace, 50);
+            }
+            terminer();
+        }
+
+        function terminer() {
+            clearTimeout(attente);
+            copie?.remove();
+            element.style.visibility = "";
+            glissement = false;
+            document.removeEventListener("pointermove", bouger);
+            document.removeEventListener("pointerup", lacher);
+            document.removeEventListener("pointercancel", terminer);
+        }
+
+        document.addEventListener("pointermove", bouger);
+        document.addEventListener("pointerup", lacher);
+        document.addEventListener("pointercancel", terminer);
+
+        // sur téléphone : appui long
+        if (tactile) {
+            attente = setTimeout(() => commencer(depart.clientX, depart.clientY), 250);
+        }
+    });
+}
+
+function poser(element, x, y) {
+    const marge = 10; // tolérance en pixels autour d'une étagère
+
+    const etage = [...conteneur.children].find(e => {
+        const r = e.getBoundingClientRect();
+
+        return x >= r.left - marge && x <= r.right + marge &&
+               y >= r.top - marge && y <= r.bottom + marge;
+    });
+
+    // lâché hors des étagères : le livre reste à sa place
+    if (!etage) return;
+
+    // premier livre dont le milieu est à droite de la souris
+    const suivant = [...etage.querySelectorAll(":scope > .livre")]
+        .filter(l => l !== element)
+        .find(l => {
+            const r = l.getBoundingClientRect();
+            return x < r.left + r.width / 2;
+        });
+
+    etage.insertBefore(element, suivant ?? null);
+    memoriserPositions();
 }
 
 function memoriserPositions() {
@@ -97,27 +240,82 @@ function memoriserPositions() {
 }
 
 
-// ---------- Fiche d'un livre ----------
+// ==================================================
+// FICHE D'UN LIVRE
+// ==================================================
+
+function lireEncres(numero) {
+    return ["c", "m", "j", "n"].map(e =>
+        Number(formulaire.elements[e + numero].value)
+    );
+}
+
+function remplirEncres(numero, valeurs) {
+    ["c", "m", "j", "n"].forEach((e, i) =>
+        formulaire.elements[e + numero].value = valeurs[i]
+    );
+}
+
+function actualiserApercu() {
+    const degrade = formulaire.elements.degrade.checked;
+    const debut = cmjnVersHex(lireEncres(1));
+    const fin = degrade ? cmjnVersHex(lireEncres(2)) : debut;
+
+    document.getElementById("seconde").style.display = degrade ? "" : "none";
+    document.getElementById("apercu").style.background =
+        `linear-gradient(to right, ${debut}, ${fin})`;
+}
+
+function montrerApparence(visible) {
+    apparence.hidden = !visible;
+    apparence.disabled = !visible;
+    boutonApparence.hidden = visible;
+}
 
 function ouvrirFiche(livre) {
     livreEnCours = livre;
 
-    const valeurs = livre ?? {
-        titre: "", sens: "bas", tome: "", posTome: "bas",
-        couleur: "#e84250", largeur: 20, hauteur: 200
+    const valeurs = {
+        affiche: "titre", sens: "bas", posTome: "bas",
+        largeur: 20, hauteur: 200, ...livre
     };
 
-    champs.forEach(nom => formulaire.elements[nom].value = valeurs[nom]);
+    [...champsInfos, ...champsApparence].forEach(nom =>
+        formulaire.elements[nom].value = valeurs[nom] ?? ""
+    );
+
+    remplirEncres(1, valeurs.cmjn
+        ?? (valeurs.couleur ? hexVersCmjn(valeurs.couleur) : [0, 70, 60, 5]));
+    remplirEncres(2, valeurs.cmjn2 ?? [0, 20, 80, 0]);
+    formulaire.elements.degrade.checked = Boolean(valeurs.couleur2);
+
+    actualiserApercu();
+    montrerApparence(!livre);
     document.getElementById("supprimer").hidden = !livre;
     fiche.showModal();
+}
+
+function lireChamps(noms) {
+    return Object.fromEntries(
+        noms.map(nom => [nom, formulaire.elements[nom].value])
+    );
 }
 
 formulaire.addEventListener("submit", evenement => {
     evenement.preventDefault();
 
-    const saisie = Object.fromEntries(
-        champs.map(nom => [nom, formulaire.elements[nom].value])
-    );
+    const saisie = lireChamps(champsInfos);
+
+    if (!apparence.disabled) {
+        const degrade = formulaire.elements.degrade.checked;
+
+        Object.assign(saisie, lireChamps(champsApparence), {
+            cmjn: lireEncres(1),
+            cmjn2: lireEncres(2),
+            couleur: cmjnVersHex(lireEncres(1)),
+            couleur2: degrade ? cmjnVersHex(lireEncres(2)) : ""
+        });
+    }
 
     if (livreEnCours) {
         Object.assign(livreEnCours, saisie);
@@ -131,6 +329,9 @@ formulaire.addEventListener("submit", evenement => {
     fiche.close();
 });
 
+apparence.addEventListener("input", actualiserApercu);
+boutonApparence.onclick = () => montrerApparence(true);
+
 document.getElementById("supprimer").onclick = () => {
     if (!confirm("Supprimer ce livre ?")) return;
 
@@ -143,7 +344,9 @@ document.getElementById("supprimer").onclick = () => {
 document.getElementById("annuler").onclick = () => fiche.close();
 
 
-// ---------- Boutons ----------
+// ==================================================
+// BOUTONS
+// ==================================================
 
 document.getElementById("ajouter").onclick = () => ouvrirFiche(null);
 
@@ -165,7 +368,9 @@ document.getElementById("retirer-etage").onclick = () => {
 };
 
 
-// ---------- Exporter / importer ----------
+// ==================================================
+// EXPORTER / IMPORTER
+// ==================================================
 
 document.getElementById("exporter").onclick = () => {
     const lien = document.createElement("a");
@@ -177,8 +382,6 @@ document.getElementById("exporter").onclick = () => {
     URL.revokeObjectURL(lien.href);
 };
 
-const fichier = document.getElementById("fichier");
-
 document.getElementById("importer").onclick = () => fichier.click();
 
 fichier.onchange = async () => {
@@ -187,9 +390,7 @@ fichier.onchange = async () => {
     try {
         const donnees = JSON.parse(await fichier.files[0].text());
 
-        if (!Array.isArray(donnees) || !donnees.length || !donnees.every(Array.isArray)) {
-            throw new Error("format invalide");
-        }
+        if (!estValide(donnees)) throw new Error("format invalide");
 
         if (confirm("Remplacer la bibliothèque actuelle ?")) {
             etages = donnees;
@@ -203,7 +404,10 @@ fichier.onchange = async () => {
     fichier.value = "";
 };
 
-// ---------- Démarrage ----------
+
+// ==================================================
+// DÉMARRAGE
+// ==================================================
 
 async function demarrer() {
     afficher();
@@ -216,7 +420,9 @@ async function demarrer() {
             const donnees = JSON.parse(texte);
 
             // fichier nouveau ou modifié depuis la dernière visite ?
-            if (texte !== localStorage.getItem("bibliotheque-git")) {
+            if (estValide(donnees) &&
+                texte !== localStorage.getItem("bibliotheque-git")) {
+
                 const local = localStorage.getItem(CLE);
 
                 if (local === null || local === JSON.stringify(donnees) ||

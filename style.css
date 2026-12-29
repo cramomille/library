@@ -97,23 +97,85 @@ button.livre:hover {
 }
 
 dialog {
-    border: 1px solid #ddd;
-    padding: 20px;
-    width: min(90vw, 300px);
+    border: none;
+    padding: 25px;
+    width: min(92vw, 340px);
     font-size: 12px;
+    box-shadow: 0 5px 30px rgba(0, 0, 0, 0.15);
+}
+
+fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
 }
 
 dialog label {
     display: flex;
-    justify-content: space-between;
     align-items: center;
     gap: 10px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
+    color: #9d9d9c;
 }
 
-dialog input, dialog select {
-    width: 60%;
+dialog label:focus-within {
+    color: #e84250;
+}
+
+dialog input, dialog select, dialog textarea {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    padding: 0;
+    background: transparent;
+    font-family: inherit;
     font-size: 16px;
+    color: #222;
+}
+
+dialog select {
+    appearance: none;
+}
+
+dialog input[type="checkbox"] {
+    flex: 0;
+    accent-color: #e84250;
+}
+
+dialog .commentaire {
+    display: block;
+    margin-top: 15px;
+}
+
+dialog textarea {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    resize: vertical;
+}
+
+.encres {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    color: #9d9d9c;
+}
+
+.encres label {
+    flex: 1;
+    min-width: 0;
+    gap: 3px;
+    margin: 0;
+}
+
+.encres input {
+    width: 100%;
+}
+
+#apercu {
+    height: 14px;
 }
 
 .boutons {
