@@ -238,7 +238,7 @@ dialog textarea {
 
 .pied {
     margin-bottom: 20px;
-    text-align: right;
+    text-align: left;
     color: #9d9d9c;
 }
 
@@ -252,4 +252,31 @@ dialog textarea {
 
 .etiquette:empty::before {
     content: "étiquette";
+}
+
+.pied.masque {
+    height: 14px;
+    margin: 0 0 6px;
+    cursor: pointer;
+}
+
+.etage {
+    position: relative;
+}
+
+.planche {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #9d9d9c;
+    pointer-events: none;
+}
+
+@media (max-width: 600px) {
+    .etage {
+        flex-wrap: wrap;
+        row-gap: 14px;
+        overflow: visible;
+    }
 }

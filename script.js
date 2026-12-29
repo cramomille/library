@@ -182,9 +182,23 @@ function enregistrerEtiquettes() {
     localStorage.setItem(CLE_ETIQUETTES, JSON.stringify(etiquettes));
 }
 
+function estMasquee(i) {
+    return (etiquettes[i] ?? "").toLowerCase() === "null";
+}
+
 function creerPied(i) {
     const pied = document.createElement("div");
     pied.className = "pied";
+
+    if (estMasquee(i)) {
+        pied.classList.add("masque");
+        pied.onclick = () => {          // cliquer à cet endroit la fait revenir
+            etiquettes[i] = "";
+            enregistrerEtiquettes();
+            afficher();
+        };
+        return pied;
+    }
 
     const champ = document.createElement("span");
     champ.className = "etiquette";
@@ -204,8 +218,18 @@ function creerPied(i) {
         }
     });
 
+    champ.addEventListener("blur", () => {
+        if (estMasquee(i)) afficher();
+    });
+
+    // cette étagère + les étagères sans étiquette juste en dessous
+    let total = etages[i].length;
+    for (let j = i + 1; j < etages.length && estMasquee(j); j++) {
+        total += etages[j].length;
+}
+
     const compte = document.createElement("span");
-    compte.textContent = `, ${etages[i].length} vol.`;
+    compte.textContent = `, ${total} vol.`;
 
     pied.append(champ, compte);
     return pied;
@@ -235,6 +259,25 @@ function appliquer(bibli) {
     afficher();
 }
 
+// une planche sous chaque rangée de livres
+function tracerPlanches() {
+    conteneur.querySelectorAll(".etage").forEach(etage => {
+        etage.querySelectorAll(".planche").forEach(p => p.remove());
+
+        const bas = new Set([...etage.querySelectorAll(".livre")]
+            .map(l => l.offsetTop + l.offsetHeight));
+
+        bas.forEach(y => {
+            const planche = document.createElement("div");
+            planche.className = "planche";
+            planche.style.top = `${y}px`;
+            etage.append(planche);
+        });
+    });
+}
+
+window.addEventListener("resize", tracerPlanches);
+
 function afficher() {
     conteneur.replaceChildren(...etages.flatMap((livres, i) => {
         const etage = document.createElement("div");
@@ -244,6 +287,7 @@ function afficher() {
     }));
 
     actualiserTags();
+    tracerPlanches();
 }
 
 
@@ -336,13 +380,19 @@ function poser(element, x, y) {
     // lâché hors des étagères : le livre reste à sa place
     if (!etage) return;
 
-    // premier livre dont le milieu est à droite de la souris
-    const suivant = [...etage.querySelectorAll(":scope > .livre")]
-        .filter(l => l !== element)
-        .find(l => {
-            const r = l.getBoundingClientRect();
-            return x < r.left + r.width / 2;
-        });
+    const autres = [...etage.querySelectorAll(":scope > .livre")]
+        .filter(l => l !== element);
+
+    const basDe = l => Math.round(l.getBoundingClientRect().bottom);
+    const rangees = [...new Set(autres.map(basDe))].sort((a, b) => a - b);
+    const rangee = rangees.find(b => y <= b + 7) ?? rangees.at(-1);
+
+    const suivant = autres.find(l => {
+        const r = l.getBoundingClientRect();
+
+        return basDe(l) > rangee + 2 ||
+            (Math.abs(basDe(l) - rangee) <= 2 && x < r.left + r.width / 2);
+    });
 
     etage.insertBefore(element, suivant ?? null);
     memoriserPositions();
