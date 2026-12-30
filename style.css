@@ -173,14 +173,14 @@ button:hover {
     color: #fff !important;
 }
 
-/* titre, auteurice ou série, écrit verticalement */
+/* titre, auteurice ou série : fixé au centre du livre */
 .titre {
-    display: flex;
-    flex: 1;
-    align-items: center;                /* centré dans la largeur */
-    justify-content: safe center;       /* centré dans la hauteur */
-    width: 100%;
-    min-height: 0;
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: max-content;
+    height: max-content;
+    max-height: calc(100% - 40px);      /* laisse la place du tome */
     overflow: hidden;
     writing-mode: vertical-rl;
     white-space: nowrap;
@@ -191,8 +191,18 @@ button:hover {
     transform: rotate(180deg);          /* de bas en haut */
 }
 
+/* tome : en bas par défaut */
+.tome {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 6px;
+    text-align: center;
+}
+
 .tome.haut {
-    order: -1;                          /* tome au-dessus du titre */
+    top: 6px;
+    bottom: auto;
 }
 
 /* survol : à la souris seulement, et pas pendant un déplacement */
