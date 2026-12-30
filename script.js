@@ -5,8 +5,8 @@
 const CLE = "bibliotheque";                          // étagères et livres
 const CLE_ETIQUETTES = "bibliotheque-etiquettes";
 const CLE_GIT = "bibliotheque-git";                  // dernier fichier GitHub lu
-const ECHELLE = 0.8;                                 // pixels à l'écran pour 1 mm
-const TAGS = ["bd", "fantasy", "sci-fi"];            // en minuscules
+const ECHELLE = 1;                                 // pixels à l'écran pour 1 mm
+const TAGS = ["bd", "manga", "roman", "fantasy", "sci-fi", "historique"];
 
 const CHAMPS_INFOS = ["auteur", "annee", "titre", "serie", "tome", "tags", "commentaire"];
 const CHAMPS_APPARENCE = ["affiche", "sens", "posTome", "largeur", "hauteur"];
@@ -694,7 +694,7 @@ async function demarrer() {
     afficher();
 
     try {
-        const reponse = await fetch("bibliotheque.json", { cache: "no-store" });
+        const reponse = await fetch("public/bibliotheque.json", { cache: "no-store" });
 
         if (reponse.ok) {
             const texte = await reponse.text();
