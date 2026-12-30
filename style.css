@@ -10,7 +10,6 @@
 :root {
     --gris: #9d9d9c;
     --rouge: #e84250;
-    --fond: #F3F3F3;;
 }
 
 * {
@@ -27,7 +26,6 @@ body {
     padding: 20px 10px;
     font-family: "Consolas", monospace;
     font-size: 10px;
-    background: var(--fond);
 }
 
 h1 {
