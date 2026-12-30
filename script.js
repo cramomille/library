@@ -307,13 +307,13 @@ function creerLivre(livre) {
     return element;
 }
 
-// une planche sous chaque rangée (un étage peut en avoir plusieurs sur téléphone)
+// une planche sous chaque rangée, et l'étiquette sous la première
 function tracerPlanches() {
     conteneur.querySelectorAll(".etage").forEach(etage => {
         etage.querySelectorAll(".planche").forEach(p => p.remove());
 
-        const bas = new Set([...etage.querySelectorAll(".livre")]
-            .map(l => l.offsetTop + l.offsetHeight));
+        const bas = [...new Set([...etage.querySelectorAll(".livre")]
+            .map(l => l.offsetTop + l.offsetHeight))];
 
         bas.forEach(y => {
             const planche = document.createElement("div");
@@ -321,6 +321,14 @@ function tracerPlanches() {
             planche.style.top = `${y}px`;
             etage.append(planche);
         });
+
+        // étagère coupée : l'étiquette remonte sous le premier morceau
+        const pied = etage.nextElementSibling;
+        const decalage = bas.length > 1
+            ? etage.offsetHeight - Math.min(...bas) - 2
+            : 0;
+
+        pied.style.top = `-${decalage}px`;
     });
 }
 

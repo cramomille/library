@@ -126,6 +126,8 @@ button:hover {
     margin-bottom: 20px;
     text-align: left;
     color: var(--gris);
+    position: relative;                 /* permet de la remonter */
+    font-size: 10px;                    /* comme les boutons */
 }
 
 /* étiquette "null" : zone vide cliquable pour la faire revenir */
@@ -232,7 +234,7 @@ dialog {
     width: min(92vw, 340px);
     padding: 25px;
     border: none;
-    font-size: 12px;
+    font-size: 10px;
     box-shadow: 0 5px 30px rgba(0, 0, 0, 0.15);
 }
 
@@ -266,7 +268,7 @@ dialog textarea {
     outline: none;
     background: transparent;
     font-family: inherit;
-    font-size: 16px;                    /* évite le zoom sur iPhone */
+    font-size: 10px;                    /* évite le zoom sur iPhone */
     color: #222;
 }
 
@@ -350,7 +352,7 @@ dialog textarea {
 @media (max-width: 600px) {
     .etage {
         flex-wrap: wrap;
-        row-gap: 14px;
+        row-gap: 20px;
         overflow: visible;
     }
 }
