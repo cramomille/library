@@ -10,7 +10,7 @@
 :root {
     --gris: #9d9d9c;
     --rouge: #e84250;
-    --fond: #F3F3F3;
+    --fond: #F3F3F3;;
 }
 
 * {
@@ -182,16 +182,11 @@ button:hover {
     inset: 0;
     margin: auto;
     width: max-content;
-    max-width: calc(100% - 4px);
     height: max-content;
-    max-height: calc(100% - 40px);
+    max-height: calc(100% - 40px);      /* laisse la place du tome */
     overflow: hidden;
-
     writing-mode: vertical-rl;
-    white-space: normal;
-    overflow-wrap: anywhere;
-    text-align: center;
-    line-height: 1.2;
+    white-space: nowrap;
 }
 
 .titre.haut {
