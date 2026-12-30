@@ -5,8 +5,8 @@
 const CLE = "bibliotheque";                          // étagères et livres
 const CLE_ETIQUETTES = "bibliotheque-etiquettes";
 const CLE_GIT = "bibliotheque-git";                  // dernier fichier GitHub lu
-const ECHELLE = 1;                                 // pixels à l'écran pour 1 mm
-const TAGS = ["bd", "manga", "roman", "fantasy", "sci-fi", "historique"];
+const ECHELLE = 1;                                   // pixels à l'écran pour 1 mm
+const TAGS = ["bd", "manga", "fantasy", "sci-fi", "historique"];
 
 const CHAMPS_INFOS = ["auteur", "annee", "titre", "serie", "tome", "tags", "commentaire"];
 const CHAMPS_APPARENCE = ["affiche", "sens", "posTome", "largeur", "hauteur"];
@@ -260,6 +260,11 @@ function texteTranche(livre) {
     return livre.titre ?? "";
 }
 
+// taille du texte par défaut : 60 % de la largeur du livre
+function tailleAuto(largeur) {
+    return Math.round(largeur * ECHELLE * 0.6);
+}
+
 function creerLivre(livre) {
     const element = document.createElement("div");
     element.tabIndex = 0;
@@ -268,8 +273,7 @@ function creerLivre(livre) {
     element.style.width = `${livre.largeur * ECHELLE}px`;
     element.style.height = `${livre.hauteur * ECHELLE}px`;
     
-    // taille du texte : 60 % de la largeur du livre, entre 5 et 15 px
-    const taille = Math.min(15, Math.max(5, livre.largeur * ECHELLE * 0.6));
+    const taille = Number(livre.taille) || tailleAuto(livre.largeur);
     element.style.fontSize = `${taille}px`;
 
     const fin = livre.couleur2 || livre.couleur;
@@ -553,6 +557,7 @@ function ouvrirFiche(livre) {
     remplirEncres(2, valeurs.cmjn2 ?? [0, 20, 80, 0]);
     remplirEncres(3, valeurs.cmjnTexte ?? [0, 0, 0, 0]);
     formulaire.elements.degrade.checked = Boolean(valeurs.couleur2);
+    formulaire.elements.taille.value = valeurs.taille || tailleAuto(valeurs.largeur);
 
     actualiserApercu();
     afficherChoixTags();
@@ -576,6 +581,12 @@ function enregistrerFiche(evenement) {
             couleur: cmjnVersHex(lireEncres(1)),
             couleur2: degrade ? cmjnVersHex(lireEncres(2)) : ""
         });
+
+        const { largeur, taille } = formulaire.elements;
+
+        // "" = taille automatique
+        saisie.taille = Number(taille.value) === tailleAuto(largeur.value)
+            ? "" : taille.value;
     }
 
     if (livreEnCours) {
@@ -679,6 +690,11 @@ document.getElementById("supprimer").onclick = supprimerLivre;
 document.getElementById("annuler").onclick = () => fiche.close();
 
 window.addEventListener("resize", tracerPlanches);
+
+// largeur modifiée : taille du texte recalculée
+formulaire.elements.largeur.addEventListener("input", () => {
+    formulaire.elements.taille.value = tailleAuto(formulaire.elements.largeur.value);
+});
 
 // empêche la page de défiler pendant qu'on tient un livre
 document.addEventListener("touchmove", e => {
