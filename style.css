@@ -195,7 +195,7 @@ button:hover {
 /* survol : à la souris seulement, et pas pendant un déplacement */
 @media (hover: hover) {
     body:not(.glisse) .livre:hover {
-        transform: translateY(-5px);
+        transform: translateY(-10px);
     }
 
     /* évite le tremblement quand la souris est tout en bas */
@@ -205,7 +205,7 @@ button:hover {
         top: 100%;
         left: 0;
         right: 0;
-        height: 5px;
+        height: 10px;
     }
 }
 
