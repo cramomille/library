@@ -8,7 +8,7 @@ const CLE_GIT = "bibliotheque-git";                  // dernier fichier GitHub l
 const ECHELLE = 0.8;                                 // pixels à l'écran pour 1 mm
 const TAGS = ["bd", "fantasy", "sci-fi"];            // en minuscules
 
-const CHAMPS_INFOS = ["auteur", "titre", "serie", "tome", "annee", "tags", "commentaire"];
+const CHAMPS_INFOS = ["auteur", "annee", "titre", "serie", "tome", "tags", "commentaire"];
 const CHAMPS_APPARENCE = ["affiche", "sens", "posTome", "largeur", "hauteur"];
 
 
@@ -253,6 +253,13 @@ function actualiserComptes() {
 // AFFICHAGE
 // ==================================================
 
+// auteurice, titre ou série, selon le choix
+function texteTranche(livre) {
+    if (livre.affiche === "auteur") return livre.auteur ?? "";
+    if (livre.affiche === "serie") return livre.serie ?? "";
+    return livre.titre ?? "";
+}
+
 function creerLivre(livre) {
     const element = document.createElement("div");
     element.tabIndex = 0;
@@ -267,7 +274,7 @@ function creerLivre(livre) {
 
     const titre = document.createElement("span");
     titre.className = `titre ${livre.sens}`;
-    titre.textContent = livre.affiche === "auteur" ? livre.auteur : livre.titre;
+    titre.textContent = texteTranche(livre);
 
     const tome = document.createElement("span");
     tome.className = `tome ${livre.posTome}`;
@@ -485,7 +492,7 @@ function actualiserApercu() {
     document.getElementById("apercu").style.background =
         `linear-gradient(to right, ${debut}, ${fin})`;
     
-    apercu.textContent = formulaire.elements.titre.value || "titre";
+    apercu.textContent = texteTranche(lireChamps(["affiche", "auteur", "titre", "serie"])) || "aperçu";
     apercu.style.color = cmjnVersHex(lireEncres(3));
 }
 

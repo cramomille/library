@@ -269,6 +269,7 @@ dialog input[type="checkbox"] {
 .ligne-tags {
     display: flex;
     gap: 10px;
+    margin: 22px 0;                     /* ligne vide avant et après */
     color: var(--gris);
 }
 
@@ -277,7 +278,6 @@ dialog input[type="checkbox"] {
     flex: 1;
     flex-wrap: wrap;
     gap: 1rem;
-    margin-bottom: 15px;
 }
 
 /* couleurs CMJN */
