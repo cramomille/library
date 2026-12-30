@@ -8,8 +8,8 @@ const CLE_GIT = "bibliotheque-git";                  // dernier fichier GitHub l
 const ECHELLE = 0.8;                                 // pixels à l'écran pour 1 mm
 const TAGS = ["bd", "fantasy", "sci-fi"];            // en minuscules
 
-const CHAMPS_INFOS = ["auteur", "titre", "annee", "tags", "commentaire"];
-const CHAMPS_APPARENCE = ["affiche", "sens", "tome", "posTome", "largeur", "hauteur"];
+const CHAMPS_INFOS = ["auteur", "titre", "serie", "tome", "annee", "tags", "commentaire"];
+const CHAMPS_APPARENCE = ["affiche", "sens", "posTome", "largeur", "hauteur"];
 
 
 // ==================================================
@@ -493,6 +493,12 @@ function montrerApparence(visible) {
     apparence.hidden = !visible;
     apparence.disabled = !visible;                   // champs ignorés si masqués
     boutonApparence.hidden = visible;
+
+    // série et tome : masqués s'ils sont vides sur un livre existant
+    formulaire.querySelectorAll(".optionnel").forEach(label => {
+        const rempli = label.querySelector("input").value !== "";
+        label.style.display = visible || rempli ? "" : "none";
+    });
 }
 
 function afficherChoixTags() {
