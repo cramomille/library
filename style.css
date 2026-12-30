@@ -134,14 +134,14 @@ button:hover {
     margin-bottom: 20px;
     text-align: left;
     color: var(--gris);
+    height: 12px;
+    line-height: 12px;
     position: relative;                 /* permet de la remonter */
     font-size: 10px;                    /* comme les boutons */
 }
 
 /* étiquette "null" : zone vide cliquable pour la faire revenir */
 .pied.masque {
-    height: 14px;
-    margin-bottom: 6px;
     cursor: pointer;
 }
 
@@ -360,7 +360,7 @@ dialog textarea {
 @media (max-width: 600px) {
     .etage {
         flex-wrap: wrap;
-        row-gap: 20px;
+        row-gap: 48px;                  /* comme entre deux étagères */
         overflow: visible;
     }
 }
