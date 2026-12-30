@@ -165,7 +165,7 @@ button:hover {
     user-select: none;
     -webkit-user-select: none;
     -webkit-touch-callout: none;
-    transition: transform 0.2s ease;    /* montée et descente */
+    transition: transform 0.2s ease, margin 0.2s ease;
 }
 
 /* livre écarté par le filtre des tags */
@@ -196,17 +196,18 @@ button:hover {
 /* survol : à la souris seulement, et pas pendant un déplacement */
 @media (hover: hover) {
     body:not(.glisse) .livre:hover {
-        transform: translateY(-10px);
+        margin: 0 4px;                  /* espace de chaque côté */
+        transform: translateY(-10px);   /* soulèvement */
     }
 
-    /* évite le tremblement quand la souris est tout en bas */
+    /* garde le survol sur les bords et sous le livre : évite le tremblement */
     body:not(.glisse) .livre:hover::after {
         content: "";
         position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        height: 10px;
+        top: 0;
+        bottom: -10px;                  /* comme le soulèvement */
+        left: -4px;                     /* comme la marge */
+        right: -4px;
     }
 }
 
