@@ -659,6 +659,9 @@ async function importer() {
 document.getElementById("bouton-tags").onclick = () => {
     barreTags.hidden = !barreTags.hidden;
 
+    document.getElementById("actions")
+    .classList.toggle("mode-tags", !barreTags.hidden);
+
     // fermer la barre annule le filtre
     if (barreTags.hidden) {
         selectionTags.clear();

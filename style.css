@@ -48,6 +48,7 @@ button {
     background: none;
     color: var(--gris);
     cursor: pointer;
+    font-size: inherit;
 }
 
 button:hover {
@@ -62,21 +63,28 @@ button:hover {
 #actions {
     display: flex;
     flex-wrap: wrap;
+    align-content: flex-start;
     gap: 1.5rem;
-    margin-bottom: 3rem;
+    min-height: 4rem;                 /* toujours deux lignes réservées */
+    margin-bottom: 2rem;
 }
 
+/* les tags s'alignent avec le bouton "tags" */
 #tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.5rem;
-    margin: -1.5rem 0 3rem;
+    display: contents;
 }
 
-/* invisible mais garde sa place : les étagères ne bougent pas */
 #tags[hidden] {
-    display: flex;
-    visibility: hidden;
+    display: none;
+}
+
+/* mode tags : les autres boutons disparaissent */
+#actions.mode-tags > button:not(#bouton-tags) {
+    display: none;
+}
+
+#actions.mode-tags #bouton-tags {
+    color: var(--rouge);
 }
 
 /* tag sélectionné (barre et fiche) */
