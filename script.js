@@ -267,6 +267,10 @@ function creerLivre(livre) {
     element.dataset.id = livre.id;
     element.style.width = `${livre.largeur * ECHELLE}px`;
     element.style.height = `${livre.hauteur * ECHELLE}px`;
+    
+    // taille du texte : 60 % de la largeur du livre, entre 7 et 24 px
+    const taille = Math.min(24, Math.max(7, livre.largeur * ECHELLE * 0.6));
+    element.style.fontSize = `${taille}px`;
 
     const fin = livre.couleur2 || livre.couleur;
     element.style.background = `linear-gradient(${livre.couleur}, ${fin})`;
