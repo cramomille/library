@@ -100,7 +100,6 @@ button:hover {
     border-bottom: 2px solid var(--gris);
     overflow-x: auto;
     overflow-y: hidden;
-    column-gap: 1px;                    /* espace entre les livres */
 }
 
 /* étagère vide plus haute : plus facile à viser */
