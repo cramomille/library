@@ -10,6 +10,7 @@
 :root {
     --gris: #9d9d9c;
     --rouge: #e84250;
+    --fond: #d6d6d6;
 }
 
 * {
@@ -26,6 +27,7 @@ body {
     padding: 20px 10px;
     font-family: "Consolas", monospace;
     font-size: 10px;
+    background: var(--fond);
 }
 
 h1 {
@@ -180,11 +182,16 @@ button:hover {
     inset: 0;
     margin: auto;
     width: max-content;
+    max-width: calc(100% - 4px);
     height: max-content;
-    max-height: calc(100% - 40px);      /* laisse la place du tome */
+    max-height: calc(100% - 40px);
     overflow: hidden;
+
     writing-mode: vertical-rl;
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+    line-height: 1.2;
 }
 
 .titre.haut {
