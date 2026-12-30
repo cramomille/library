@@ -268,8 +268,8 @@ function creerLivre(livre) {
     element.style.width = `${livre.largeur * ECHELLE}px`;
     element.style.height = `${livre.hauteur * ECHELLE}px`;
     
-    // taille du texte : 60 % de la largeur du livre, entre 7 et 24 px
-    const taille = Math.min(25, Math.max(5, livre.largeur * ECHELLE * 0.6));
+    // taille du texte : 60 % de la largeur du livre, entre 5 et 15 px
+    const taille = Math.min(15, Math.max(5, livre.largeur * ECHELLE * 0.6));
     element.style.fontSize = `${taille}px`;
 
     const fin = livre.couleur2 || livre.couleur;
