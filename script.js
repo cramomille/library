@@ -263,7 +263,7 @@ function creerLivre(livre) {
 
     const fin = livre.couleur2 || livre.couleur;
     element.style.background = `linear-gradient(${livre.couleur}, ${fin})`;
-    element.style.color = couleurTexte(melanger(livre.couleur, fin));
+    element.style.color = cmjnVersHex(livre.cmjnTexte ?? [0, 0, 0, 0]);
 
     const titre = document.createElement("span");
     titre.className = `titre ${livre.sens}`;
@@ -348,6 +348,7 @@ function rendreDeplacable(element) {
 
         function commencer(x, y) {
             glissement = true;
+            document.body.classList.add("glisse");
             copie = element.cloneNode(true);
             Object.assign(copie.style, {
                 position: "fixed", zIndex: 10, margin: 0, pointerEvents: "none"
@@ -386,6 +387,7 @@ function rendreDeplacable(element) {
             copie?.remove();
             element.style.visibility = "";
             glissement = false;
+            document.body.classList.remove("glisse");
             document.removeEventListener("pointermove", bouger);
             document.removeEventListener("pointerup", lacher);
             document.removeEventListener("pointercancel", terminer);
@@ -477,10 +479,14 @@ function actualiserApercu() {
     const degrade = formulaire.elements.degrade.checked;
     const debut = cmjnVersHex(lireEncres(1));
     const fin = degrade ? cmjnVersHex(lireEncres(2)) : debut;
+    const apercu = document.getElementById("apercu");
 
     document.getElementById("seconde").style.display = degrade ? "" : "none";
     document.getElementById("apercu").style.background =
         `linear-gradient(to right, ${debut}, ${fin})`;
+    
+    apercu.textContent = formulaire.elements.titre.value || "titre";
+    apercu.style.color = cmjnVersHex(lireEncres(3));
 }
 
 function montrerApparence(visible) {
@@ -528,6 +534,7 @@ function ouvrirFiche(livre) {
     remplirEncres(1, valeurs.cmjn
         ?? (valeurs.couleur ? hexVersCmjn(valeurs.couleur) : [0, 70, 60, 5]));
     remplirEncres(2, valeurs.cmjn2 ?? [0, 20, 80, 0]);
+    remplirEncres(3, valeurs.cmjnTexte ?? [0, 0, 0, 0]);
     formulaire.elements.degrade.checked = Boolean(valeurs.couleur2);
 
     actualiserApercu();
@@ -548,6 +555,7 @@ function enregistrerFiche(evenement) {
         Object.assign(saisie, lireChamps(CHAMPS_APPARENCE), {
             cmjn: lireEncres(1),
             cmjn2: lireEncres(2),
+            cmjnTexte: lireEncres(3),
             couleur: cmjnVersHex(lireEncres(1)),
             couleur2: degrade ? cmjnVersHex(lireEncres(2)) : ""
         });

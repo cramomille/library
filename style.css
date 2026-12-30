@@ -1,6 +1,15 @@
+/* ==================================================
+   BASE
+================================================== */
+
 @font-face {
     font-family: "Consolas";
     src: url("public/font/CONSOLA.TTF") format("truetype");
+}
+
+:root {
+    --gris: #9d9d9c;
+    --rouge: #e84250;
 }
 
 * {
@@ -8,11 +17,11 @@
 }
 
 html {
-    font-size: 10px;
+    font-size: 10px;                    /* 1rem = 10px */
 }
 
 body {
-    max-width: 1440px; /* 3 x la page faraway */
+    max-width: 1440px;                  /* 3 x la page faraway */
     margin: 0 auto;
     padding: 20px 10px;
     font-family: "Consolas", monospace;
@@ -23,24 +32,32 @@ h1 {
     margin: 0 0 20px;
     font-size: 22px;
     font-weight: normal;
-    color: #9d9d9c;
+    color: var(--gris);
 }
 
-button, input, select {
+button,
+input,
+select {
     font-family: inherit;
 }
 
+/* boutons en texte seul, sans contour */
 button {
-    background: none;
-    border: none;
     padding: 0;
+    border: none;
+    background: none;
+    color: var(--gris);
     cursor: pointer;
-    color: #9d9d9c;
 }
 
 button:hover {
-    color: #e84250;
+    color: var(--rouge);
 }
+
+
+/* ==================================================
+   BARRES D'ACTIONS ET DE TAGS
+================================================== */
 
 #actions {
     display: flex;
@@ -49,41 +66,114 @@ button:hover {
     margin-bottom: 3rem;
 }
 
-.etage {
+#tags {
     display: flex;
-    align-items: flex-end;
-    gap: 0;
-    height: auto;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin: -1.5rem 0 3rem;
+}
+
+/* invisible mais garde sa place : les étagères ne bougent pas */
+#tags[hidden] {
+    display: flex;
+    visibility: hidden;
+}
+
+/* tag sélectionné (barre et fiche) */
+#tags button.actif,
+#choix-tags button.actif {
+    color: var(--rouge);
+}
+
+
+/* ==================================================
+   ÉTAGÈRES
+================================================== */
+
+.etage {
+    position: relative;                 /* repère pour les planches */
+    display: flex;
+    align-items: flex-end;              /* livres posés en bas */
     min-height: 80px;
-    padding: 10px 4px 0;
-    margin-bottom: 20px;
-    border-bottom: 2px solid #9d9d9c;
+    margin-bottom: 4px;
+    padding: 10px 4px 0;                /* place pour soulever un livre */
+    border-bottom: 2px solid var(--gris);
     overflow-x: auto;
     overflow-y: hidden;
 }
 
+/* étagère vide plus haute : plus facile à viser */
+.etage:empty {
+    min-height: 170px;
+}
+
+/* planche sous chaque rangée, ajoutée par le JS */
+.planche {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--gris);
+    pointer-events: none;
+}
+
+
+/* ==================================================
+   ÉTIQUETTES
+================================================== */
+
+.pied {
+    margin-bottom: 20px;
+    text-align: left;
+    color: var(--gris);
+}
+
+/* étiquette "null" : zone vide cliquable pour la faire revenir */
+.pied.masque {
+    height: 14px;
+    margin-bottom: 6px;
+    cursor: pointer;
+}
+
+.etiquette {
+    outline: none;
+}
+
+.etiquette:focus {
+    color: var(--rouge);
+}
+
+.etiquette:empty::before {
+    content: "étiquette";
+}
+
+
+/* ==================================================
+   LIVRES
+================================================== */
+
 .livre {
+    position: relative;
     display: flex;
     flex-direction: column;
-    align-items: center;
     flex-shrink: 0;
+    align-items: center;
     padding: 6px 0;
-    border-radius: 0;
     cursor: pointer;
     touch-action: manipulation;
     user-select: none;
     -webkit-user-select: none;
     -webkit-touch-callout: none;
+    transition: transform 0.2s ease;    /* montée et descente */
 }
 
-.livre:hover {
-    filter: brightness(1.08);
+/* livre écarté par le filtre des tags */
+.livre.grise {
+    background: #e5e5e5 !important;     /* passe devant la couleur du JS */
+    color: #fff !important;
 }
 
-.etage:empty {
-    min-height: 170px;
-}
-
+/* titre ou auteurice, écrit verticalement */
 .titre {
     flex: 1;
     min-height: 0;
@@ -95,25 +185,47 @@ button:hover {
 }
 
 .titre.haut {
-    transform: rotate(180deg);
+    transform: rotate(180deg);          /* de bas en haut */
 }
 
 .tome.haut {
-    order: -1;
+    order: -1;                          /* tome au-dessus du titre */
 }
 
+/* survol : à la souris seulement, et pas pendant un déplacement */
+@media (hover: hover) {
+    body:not(.glisse) .livre:hover {
+        transform: translateY(-5px);
+    }
+
+    /* évite le tremblement quand la souris est tout en bas */
+    body:not(.glisse) .livre:hover::after {
+        content: "";
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        height: 5px;
+    }
+}
+
+
+/* ==================================================
+   FICHE D'UN LIVRE
+================================================== */
+
 dialog {
-    border: none;
-    padding: 25px;
     width: min(92vw, 340px);
+    padding: 25px;
+    border: none;
     font-size: 12px;
     box-shadow: 0 5px 30px rgba(0, 0, 0, 0.15);
 }
 
 fieldset {
-    border: none;
-    padding: 0;
     margin: 0;
+    padding: 0;
+    border: none;
 }
 
 dialog label {
@@ -121,22 +233,26 @@ dialog label {
     align-items: center;
     gap: 10px;
     margin-bottom: 10px;
-    color: #9d9d9c;
+    color: var(--gris);
 }
 
+/* champ en cours de saisie */
 dialog label:focus-within {
-    color: #e84250;
+    color: var(--rouge);
 }
 
-dialog input, dialog select, dialog textarea {
+/* champs sans cadre */
+dialog input,
+dialog select,
+dialog textarea {
     flex: 1;
     min-width: 0;
+    padding: 0;
     border: none;
     outline: none;
-    padding: 0;
     background: transparent;
     font-family: inherit;
-    font-size: 16px;
+    font-size: 16px;                    /* évite le zoom sur iPhone */
     color: #222;
 }
 
@@ -146,27 +262,31 @@ dialog select {
 
 dialog input[type="checkbox"] {
     flex: 0;
-    accent-color: #e84250;
+    accent-color: var(--rouge);
 }
 
-dialog .commentaire {
-    display: block;
-    margin-top: 15px;
+/* tags */
+.ligne-tags {
+    display: flex;
+    gap: 10px;
+    color: var(--gris);
 }
 
-dialog textarea {
-    display: block;
-    width: 100%;
-    margin-top: 6px;
-    resize: vertical;
+#choix-tags {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 15px;
 }
 
+/* couleurs CMJN */
 .encres {
     display: flex;
     align-items: center;
     gap: 8px;
     margin-bottom: 10px;
-    color: #9d9d9c;
+    color: var(--gris);
 }
 
 .encres label {
@@ -181,7 +301,24 @@ dialog textarea {
 }
 
 #apercu {
-    height: 14px;
+    height: 18px;
+    line-height: 18px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+/* commentaire et boutons */
+dialog .commentaire {
+    display: block;
+    margin-top: 15px;
+}
+
+dialog textarea {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    resize: vertical;
 }
 
 .boutons {
@@ -190,89 +327,12 @@ dialog textarea {
     margin-top: 20px;
 }
 
-#tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.5rem;
-    margin: -1.5rem 0 3rem;
-}
 
-#tags[hidden] {
-    display: flex;
-    visibility: hidden;
-}
+/* ==================================================
+   TÉLÉPHONE
+================================================== */
 
-#tags button.actif {
-    color: #e84250;
-}
-
-#choix-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    margin-bottom: 15px;
-}
-
-#choix-tags button.actif {
-    color: #e84250;
-}
-
-.livre.grise {
-    background: #e5e5e5 !important;
-    color: #fff !important;
-}
-
-.ligne-tags {
-    display: flex;
-    gap: 10px;
-    color: #9d9d9c;
-}
-
-.ligne-tags #choix-tags {
-    flex: 1;
-}
-
-.etage {
-    margin-bottom: 4px;
-}
-
-.pied {
-    margin-bottom: 20px;
-    text-align: left;
-    color: #9d9d9c;
-}
-
-.etiquette {
-    outline: none;
-}
-
-.etiquette:focus {
-    color: #e84250;
-}
-
-.etiquette:empty::before {
-    content: "étiquette";
-}
-
-.pied.masque {
-    height: 14px;
-    margin: 0 0 6px;
-    cursor: pointer;
-}
-
-.etage {
-    position: relative;
-}
-
-.planche {
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: 2px;
-    background: #9d9d9c;
-    pointer-events: none;
-}
-
+/* une étagère passe sur plusieurs rangées */
 @media (max-width: 600px) {
     .etage {
         flex-wrap: wrap;
