@@ -173,14 +173,17 @@ button:hover {
     color: #fff !important;
 }
 
-/* titre ou auteurice, écrit verticalement */
+/* titre, auteurice ou série, écrit verticalement */
 .titre {
+    display: flex;
     flex: 1;
+    align-items: center;                /* centré dans la largeur */
+    justify-content: safe center;       /* centré dans la hauteur */
+    width: 100%;
     min-height: 0;
     overflow: hidden;
     writing-mode: vertical-rl;
     white-space: nowrap;
-    text-align: center;
     font-size: 11px;
 }
 
