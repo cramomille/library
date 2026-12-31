@@ -796,3 +796,55 @@ async function demarrer() {
 }
 
 demarrer();
+
+
+
+// Effet de mouvement des livres sur le téléphone également
+(() => {
+    const mobile = window.matchMedia("(max-width: 600px)");
+    let depart = null;
+    let leve = null;
+    let balayage = false;
+
+    function lever(livre) {
+        if (livre === leve) return;
+        leve?.classList.remove("leve");
+        livre?.classList.add("leve");
+        leve = livre;
+    }
+
+    function fin() {
+        lever(null);
+        depart = null;
+        balayage = false;
+    }
+
+    document.addEventListener("touchstart", (e) => {
+        fin();
+        if (!mobile.matches || e.touches.length !== 1) return;
+        if (!e.target.closest(".etage")) return;
+        depart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    }, { passive: true });
+
+    document.addEventListener("touchmove", (e) => {
+        if (!depart) return;
+        // on laisse la main au déplacement de livre
+        if (e.touches.length !== 1 || document.body.classList.contains("glisse")) return fin();
+
+        const { clientX: x, clientY: y } = e.touches[0];
+
+        if (!balayage) {
+            const dx = Math.abs(x - depart.x);
+            const dy = Math.abs(y - depart.y);
+            if (Math.hypot(dx, dy) < 8) return;   // simple tremblement
+            if (dy > dx) return fin();            // défilement de la page
+            balayage = true;
+        }
+
+        const livre = document.elementFromPoint(x, y)?.closest(".livre");
+        if (livre) lever(livre);
+    }, { passive: true });
+
+    document.addEventListener("touchend", fin);
+    document.addEventListener("touchcancel", fin);
+})();

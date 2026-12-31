@@ -364,3 +364,15 @@ dialog textarea {
         overflow: visible;
     }
 }
+
+@media (max-width: 600px) {
+    /* le navigateur garde le défilement vertical et le zoom */
+    .etage,
+    .livre {
+        touch-action: pan-y pinch-zoom;
+    }
+
+    body:not(.glisse) .livre.leve {
+        transform: translateY(-10px);
+    }
+}
