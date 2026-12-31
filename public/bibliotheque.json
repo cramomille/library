@@ -1,7 +1,7 @@
 {
   "etiquettes": [
-    "bédéthèque s1",
-    "bédéthèque s2",
+    "",
+    "",
     "null"
   ],
   "etages": [
@@ -500,41 +500,6 @@
         "couleur2": ""
       },
       {
-        "id": "myaakqxzx6pdx7qa5k",
-        "auteur": "Hayao Miyazaki",
-        "annee": "2023",
-        "titre": "Le Voyage de Shuna",
-        "serie": "",
-        "tome": "",
-        "tags": "manga, fantasy",
-        "commentaire": "",
-        "affiche": "titre",
-        "sens": "haut",
-        "posTome": "bas",
-        "largeur": "22",
-        "hauteur": "234",
-        "cmjn": [
-          30,
-          5,
-          0,
-          5
-        ],
-        "cmjn2": [
-          0,
-          20,
-          80,
-          0
-        ],
-        "cmjnTexte": [
-          65,
-          65,
-          0,
-          65
-        ],
-        "couleur": "#aae6f2",
-        "couleur2": ""
-      },
-      {
         "id": "myafhaq0qxhvu0nlde",
         "auteur": "Taiyou Matsumoto",
         "annee": "2014",
@@ -567,7 +532,8 @@
           85
         ],
         "couleur": "#fafafa",
-        "couleur2": ""
+        "couleur2": "",
+        "droite": true
       },
       {
         "id": "myafj6dxh5fw4107ues",
@@ -603,63 +569,27 @@
         ],
         "couleur": "#fafafa",
         "couleur2": "",
-        "droite": false
-      },
-      {
-        "id": "mya2j1hca8p6peesaz5",
-        "auteur": "Ayroles & Masbou",
-        "annee": "2010",
-        "titre": "L'Intégrale - Actes I-II",
-        "serie": "De Cape et de Crocs",
-        "tome": "1",
-        "tags": "bd",
-        "commentaire": "",
-        "affiche": "serie",
-        "sens": "haut",
-        "posTome": "bas",
-        "largeur": "14",
-        "hauteur": "320",
-        "cmjn": [
-          0,
-          0,
-          0,
-          85
-        ],
-        "cmjn2": [
-          0,
-          20,
-          80,
-          0
-        ],
-        "cmjnTexte": [
-          0,
-          90,
-          90,
-          0
-        ],
-        "couleur": "#262626",
-        "couleur2": "",
         "droite": true
       },
       {
-        "id": "mya33mczv4d2khxpfvb",
-        "auteur": "Ayroles & Masbou",
-        "annee": "2011",
-        "titre": "L'Intégrale - Actes III-IV",
-        "serie": "De Cape et de Crocs",
-        "tome": "2",
-        "tags": "bd",
+        "id": "myaakqxzx6pdx7qa5k",
+        "auteur": "Hayao Miyazaki",
+        "annee": "2023",
+        "titre": "Le Voyage de Shuna",
+        "serie": "",
+        "tome": "",
+        "tags": "manga, fantasy",
         "commentaire": "",
-        "affiche": "serie",
+        "affiche": "titre",
         "sens": "haut",
         "posTome": "bas",
-        "largeur": "14",
-        "hauteur": "320",
+        "largeur": "22",
+        "hauteur": "234",
         "cmjn": [
+          30,
+          5,
           0,
-          0,
-          0,
-          85
+          5
         ],
         "cmjn2": [
           0,
@@ -668,120 +598,12 @@
           0
         ],
         "cmjnTexte": [
+          65,
+          65,
           0,
-          90,
-          90,
-          0
+          65
         ],
-        "couleur": "#262626",
-        "couleur2": "",
-        "droite": true
-      },
-      {
-        "id": "mya33t7ucc99i9xmpsh",
-        "auteur": "Ayroles & Masbou",
-        "annee": "2011",
-        "titre": "L'Intégrale - Actes V-VI",
-        "serie": "De Cape et de Crocs",
-        "tome": "3",
-        "tags": "bd",
-        "commentaire": "",
-        "affiche": "serie",
-        "sens": "haut",
-        "posTome": "bas",
-        "largeur": "14",
-        "hauteur": "320",
-        "cmjn": [
-          0,
-          0,
-          0,
-          85
-        ],
-        "cmjn2": [
-          0,
-          20,
-          80,
-          0
-        ],
-        "cmjnTexte": [
-          0,
-          90,
-          90,
-          0
-        ],
-        "couleur": "#262626",
-        "couleur2": "",
-        "droite": true
-      },
-      {
-        "id": "mya342sjwwr5xte28ek",
-        "auteur": "Ayroles & Masbou",
-        "annee": "2012",
-        "titre": "L'Intégrale - Actes VII-VIII",
-        "serie": "De Cape et de Crocs",
-        "tome": "4",
-        "tags": "bd",
-        "commentaire": "",
-        "affiche": "serie",
-        "sens": "haut",
-        "posTome": "bas",
-        "largeur": "14",
-        "hauteur": "320",
-        "cmjn": [
-          0,
-          0,
-          0,
-          85
-        ],
-        "cmjn2": [
-          0,
-          20,
-          80,
-          0
-        ],
-        "cmjnTexte": [
-          0,
-          90,
-          90,
-          0
-        ],
-        "couleur": "#262626",
-        "couleur2": "",
-        "droite": true
-      },
-      {
-        "id": "mya348iey437fld91u",
-        "auteur": "Ayroles & Masbou",
-        "annee": "2012",
-        "titre": "L'Intégrale - Actes IX-X",
-        "serie": "De Cape et de Crocs",
-        "tome": "5",
-        "tags": "bd",
-        "commentaire": "",
-        "affiche": "serie",
-        "sens": "haut",
-        "posTome": "bas",
-        "largeur": "14",
-        "hauteur": "320",
-        "cmjn": [
-          0,
-          0,
-          0,
-          85
-        ],
-        "cmjn2": [
-          0,
-          20,
-          80,
-          0
-        ],
-        "cmjnTexte": [
-          0,
-          90,
-          90,
-          0
-        ],
-        "couleur": "#262626",
+        "couleur": "#aae6f2",
         "couleur2": "",
         "droite": true
       }
@@ -1356,6 +1178,188 @@
         "couleur": "#f2ce61",
         "couleur2": "#402020",
         "droite": false
+      }
+    ],
+    [
+      {
+        "id": "mya2j1hca8p6peesaz5",
+        "auteur": "Ayroles & Masbou",
+        "annee": "2010",
+        "titre": "L'Intégrale - Actes I-II",
+        "serie": "De Cape et de Crocs",
+        "tome": "1",
+        "tags": "bd",
+        "commentaire": "",
+        "affiche": "serie",
+        "sens": "haut",
+        "posTome": "bas",
+        "largeur": "14",
+        "hauteur": "320",
+        "cmjn": [
+          0,
+          0,
+          0,
+          85
+        ],
+        "cmjn2": [
+          0,
+          20,
+          80,
+          0
+        ],
+        "cmjnTexte": [
+          0,
+          90,
+          90,
+          0
+        ],
+        "couleur": "#262626",
+        "couleur2": "",
+        "droite": true
+      },
+      {
+        "id": "mya33mczv4d2khxpfvb",
+        "auteur": "Ayroles & Masbou",
+        "annee": "2011",
+        "titre": "L'Intégrale - Actes III-IV",
+        "serie": "De Cape et de Crocs",
+        "tome": "2",
+        "tags": "bd",
+        "commentaire": "",
+        "affiche": "serie",
+        "sens": "haut",
+        "posTome": "bas",
+        "largeur": "14",
+        "hauteur": "320",
+        "cmjn": [
+          0,
+          0,
+          0,
+          85
+        ],
+        "cmjn2": [
+          0,
+          20,
+          80,
+          0
+        ],
+        "cmjnTexte": [
+          0,
+          90,
+          90,
+          0
+        ],
+        "couleur": "#262626",
+        "couleur2": "",
+        "droite": true
+      },
+      {
+        "id": "mya33t7ucc99i9xmpsh",
+        "auteur": "Ayroles & Masbou",
+        "annee": "2011",
+        "titre": "L'Intégrale - Actes V-VI",
+        "serie": "De Cape et de Crocs",
+        "tome": "3",
+        "tags": "bd",
+        "commentaire": "",
+        "affiche": "serie",
+        "sens": "haut",
+        "posTome": "bas",
+        "largeur": "14",
+        "hauteur": "320",
+        "cmjn": [
+          0,
+          0,
+          0,
+          85
+        ],
+        "cmjn2": [
+          0,
+          20,
+          80,
+          0
+        ],
+        "cmjnTexte": [
+          0,
+          90,
+          90,
+          0
+        ],
+        "couleur": "#262626",
+        "couleur2": "",
+        "droite": true
+      },
+      {
+        "id": "mya342sjwwr5xte28ek",
+        "auteur": "Ayroles & Masbou",
+        "annee": "2012",
+        "titre": "L'Intégrale - Actes VII-VIII",
+        "serie": "De Cape et de Crocs",
+        "tome": "4",
+        "tags": "bd",
+        "commentaire": "",
+        "affiche": "serie",
+        "sens": "haut",
+        "posTome": "bas",
+        "largeur": "14",
+        "hauteur": "320",
+        "cmjn": [
+          0,
+          0,
+          0,
+          85
+        ],
+        "cmjn2": [
+          0,
+          20,
+          80,
+          0
+        ],
+        "cmjnTexte": [
+          0,
+          90,
+          90,
+          0
+        ],
+        "couleur": "#262626",
+        "couleur2": "",
+        "droite": true
+      },
+      {
+        "id": "mya348iey437fld91u",
+        "auteur": "Ayroles & Masbou",
+        "annee": "2012",
+        "titre": "L'Intégrale - Actes IX-X",
+        "serie": "De Cape et de Crocs",
+        "tome": "5",
+        "tags": "bd",
+        "commentaire": "",
+        "affiche": "serie",
+        "sens": "haut",
+        "posTome": "bas",
+        "largeur": "14",
+        "hauteur": "320",
+        "cmjn": [
+          0,
+          0,
+          0,
+          85
+        ],
+        "cmjn2": [
+          0,
+          20,
+          80,
+          0
+        ],
+        "cmjnTexte": [
+          0,
+          90,
+          90,
+          0
+        ],
+        "couleur": "#262626",
+        "couleur2": "",
+        "droite": true
       },
       {
         "id": "mya4khmik04x27m3tfj",
@@ -2076,8 +2080,1302 @@
         "couleur": "#262626",
         "couleur2": "",
         "droite": true
+      },
+      {
+        "id": "mybg4fuo630iycn0e5j",
+        "auteur": "J. L. Istin, Duarte & Saito",
+        "annee": "2013",
+        "titre": "Le Crystal des Elfes bleus",
+        "serie": "ELFES",
+        "tome": "1",
+        "tags": "bd, fantasy",
+        "commentaire": "",
+        "affiche": "serie",
+        "sens": "haut",
+        "posTome": "haut",
+        "largeur": "10",
+        "hauteur": "320",
+        "cmjn": [
+          75,
+          55,
+          40,
+          0
+        ],
+        "cmjn2": [
+          0,
+          20,
+          80,
+          0
+        ],
+        "cmjnTexte": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "couleur": "#407399",
+        "couleur2": "",
+        "taille": "",
+        "droite": true
+      },
+      {
+        "id": "mybgbnjqmww9amfcaf",
+        "auteur": "Jarry, Maconi & Saito",
+        "annee": "2013",
+        "titre": "L'Honneur des Elfes sylvains",
+        "serie": "ELFES",
+        "tome": "2",
+        "tags": "bd, fantasy",
+        "commentaire": "",
+        "affiche": "serie",
+        "sens": "haut",
+        "posTome": "haut",
+        "largeur": "10",
+        "hauteur": "320",
+        "cmjn": [
+          70,
+          50,
+          55,
+          0
+        ],
+        "cmjn2": [
+          0,
+          20,
+          80,
+          0
+        ],
+        "cmjnTexte": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "couleur": "#4d8073",
+        "couleur2": "",
+        "taille": "",
+        "droite": true
+      },
+      {
+        "id": "mybgfgbkmur522ppa7l",
+        "auteur": "Peru & Bileau",
+        "annee": "2013",
+        "titre": "Elfes blanc, cœur noir",
+        "serie": "ELFES",
+        "tome": "3",
+        "tags": "manga, fantasy",
+        "commentaire": "",
+        "affiche": "serie",
+        "sens": "haut",
+        "posTome": "haut",
+        "largeur": "10",
+        "hauteur": "320",
+        "cmjn": [
+          45,
+          55,
+          55,
+          0
+        ],
+        "cmjn2": [
+          0,
+          20,
+          80,
+          0
+        ],
+        "cmjnTexte": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "couleur": "#8c7373",
+        "couleur2": "",
+        "taille": "",
+        "droite": true
+      },
+      {
+        "id": "mybgig62ndzp943uzb",
+        "auteur": "Corbeyran & Bordier",
+        "annee": "2013",
+        "titre": "L'Élu des semi-Elfes",
+        "serie": "ELFES",
+        "tome": "4",
+        "tags": "bd, fantasy",
+        "commentaire": "",
+        "affiche": "serie",
+        "sens": "haut",
+        "posTome": "haut",
+        "largeur": "10",
+        "hauteur": "320",
+        "cmjn": [
+          35,
+          60,
+          60,
+          0
+        ],
+        "cmjn2": [
+          0,
+          20,
+          80,
+          0
+        ],
+        "cmjnTexte": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "couleur": "#a66666",
+        "couleur2": "",
+        "taille": "",
+        "droite": true
+      },
+      {
+        "id": "mybgkh7j5t5cnnpfhgh",
+        "auteur": "Hadrien & Ma Yi",
+        "annee": "2014",
+        "titre": "La Dynastie des Elfes noirs",
+        "serie": "ELFES",
+        "tome": "5",
+        "tags": "bd, fantasy",
+        "commentaire": "",
+        "affiche": "serie",
+        "sens": "haut",
+        "posTome": "haut",
+        "largeur": "10",
+        "hauteur": "320",
+        "cmjn": [
+          65,
+          50,
+          40,
+          0
+        ],
+        "cmjn2": [
+          0,
+          20,
+          80,
+          0
+        ],
+        "cmjnTexte": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "couleur": "#598099",
+        "couleur2": "",
+        "taille": "",
+        "droite": true
+      },
+      {
+        "id": "mybgwozk07ed37dahbh",
+        "auteur": "J. L. Istin, Duarte, Saito",
+        "annee": "2014",
+        "titre": "La Mission des Elfes bleus",
+        "serie": "ELFES",
+        "tome": "6",
+        "tags": "bd, fantasy",
+        "commentaire": "",
+        "affiche": "serie",
+        "sens": "haut",
+        "posTome": "haut",
+        "largeur": "10",
+        "hauteur": "320",
+        "cmjn": [
+          75,
+          55,
+          40,
+          0
+        ],
+        "cmjn2": [
+          0,
+          20,
+          80,
+          0
+        ],
+        "cmjnTexte": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "couleur": "#407399",
+        "couleur2": "",
+        "taille": "",
+        "droite": true
+      },
+      {
+        "id": "mybgyx0v5sotqcsq2rn",
+        "auteur": "Jarry, Maconi & Héban",
+        "annee": "2014",
+        "titre": "Le Crystal des Elfes sylvains",
+        "serie": "ELFES",
+        "tome": "7",
+        "tags": "bd, fantasy",
+        "commentaire": "",
+        "affiche": "serie",
+        "sens": "haut",
+        "posTome": "haut",
+        "largeur": "10",
+        "hauteur": "320",
+        "cmjn": [
+          70,
+          50,
+          55,
+          0
+        ],
+        "cmjn2": [
+          0,
+          20,
+          80,
+          0
+        ],
+        "cmjnTexte": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "couleur": "#4d8073",
+        "couleur2": "",
+        "taille": "",
+        "droite": true
+      },
+      {
+        "id": "mybh0af2hk61uo3fp8u",
+        "auteur": "Peru & Bileau",
+        "annee": "2014",
+        "titre": "La Dernière Ombre",
+        "serie": "ELFES",
+        "tome": "8",
+        "tags": "bd, fantasy",
+        "commentaire": "",
+        "affiche": "serie",
+        "sens": "haut",
+        "posTome": "haut",
+        "largeur": "10",
+        "hauteur": "320",
+        "cmjn": [
+          45,
+          55,
+          55,
+          0
+        ],
+        "cmjn2": [
+          0,
+          20,
+          80,
+          0
+        ],
+        "cmjnTexte": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "couleur": "#8c7373",
+        "couleur2": "",
+        "taille": "",
+        "droite": true
+      },
+      {
+        "id": "mybh1kiqxq5bh4hvjia",
+        "auteur": "Corbeyran & Lemercier",
+        "annee": "2015",
+        "titre": "Le Siège de Cadania",
+        "serie": "ELFES",
+        "tome": "9",
+        "tags": "bd, fantasy",
+        "commentaire": "",
+        "affiche": "serie",
+        "sens": "haut",
+        "posTome": "haut",
+        "largeur": "10",
+        "hauteur": "320",
+        "cmjn": [
+          35,
+          60,
+          60,
+          0
+        ],
+        "cmjn2": [
+          0,
+          20,
+          80,
+          0
+        ],
+        "cmjnTexte": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "couleur": "#a66666",
+        "couleur2": "",
+        "taille": "",
+        "droite": true
+      },
+      {
+        "id": "mybh2yvyh5azpcd51e",
+        "auteur": "Hadrien, Ma Yi & Héban",
+        "annee": "2015",
+        "titre": "ELfes noirs, cœur sombre",
+        "serie": "ELFES",
+        "tome": "10",
+        "tags": "bd, fantasy",
+        "commentaire": "",
+        "affiche": "serie",
+        "sens": "haut",
+        "posTome": "haut",
+        "largeur": "10",
+        "hauteur": "320",
+        "cmjn": [
+          65,
+          50,
+          40,
+          0
+        ],
+        "cmjn2": [
+          0,
+          20,
+          80,
+          0
+        ],
+        "cmjnTexte": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "couleur": "#598099",
+        "couleur2": "",
+        "taille": "",
+        "droite": true
+      },
+      {
+        "id": "mybh5nz3wj39urqzpd",
+        "auteur": "J. L. Istin, Duarte & Héban",
+        "annee": "2015",
+        "titre": "Kastennroc",
+        "serie": "ELFES",
+        "tome": "11",
+        "tags": "bd, fantasy",
+        "commentaire": "",
+        "affiche": "serie",
+        "sens": "haut",
+        "posTome": "haut",
+        "largeur": "10",
+        "hauteur": "320",
+        "cmjn": [
+          75,
+          55,
+          40,
+          0
+        ],
+        "cmjn2": [
+          0,
+          20,
+          80,
+          0
+        ],
+        "cmjnTexte": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "couleur": "#407399",
+        "couleur2": "",
+        "taille": "",
+        "droite": true
+      },
+      {
+        "id": "mybh70j6b07g8r2yeli",
+        "auteur": "Jarry, Maconi & Héban",
+        "annee": "2015",
+        "titre": "La Reine des Sylvains",
+        "serie": "ELFES",
+        "tome": "12",
+        "tags": "bd, fantasy",
+        "commentaire": "",
+        "affiche": "serie",
+        "sens": "haut",
+        "posTome": "haut",
+        "largeur": "10",
+        "hauteur": "320",
+        "cmjn": [
+          70,
+          50,
+          55,
+          0
+        ],
+        "cmjn2": [
+          0,
+          20,
+          80,
+          0
+        ],
+        "cmjnTexte": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "couleur": "#4d8073",
+        "couleur2": "",
+        "taille": "",
+        "droite": true
+      },
+      {
+        "id": "mybh83wyl817i0e62ai",
+        "auteur": "Peru & Bileau",
+        "annee": "2016",
+        "titre": "Heureux le guerrier mort",
+        "serie": "ELFES",
+        "tome": "13",
+        "tags": "bd, fantasy",
+        "commentaire": "",
+        "affiche": "serie",
+        "sens": "haut",
+        "posTome": "haut",
+        "largeur": "10",
+        "hauteur": "320",
+        "cmjn": [
+          45,
+          55,
+          55,
+          0
+        ],
+        "cmjn2": [
+          0,
+          20,
+          80,
+          0
+        ],
+        "cmjnTexte": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "couleur": "#8c7373",
+        "couleur2": "",
+        "taille": "",
+        "droite": true
+      },
+      {
+        "id": "mybh9fppv9pp2hhl88s",
+        "auteur": "Corbeyran & Vukic",
+        "annee": "2016",
+        "titre": "Le Jugement de la fosse",
+        "serie": "ELFES",
+        "tome": "14",
+        "tags": "bd, fantasy",
+        "commentaire": "",
+        "affiche": "serie",
+        "sens": "haut",
+        "posTome": "haut",
+        "largeur": "10",
+        "hauteur": "320",
+        "cmjn": [
+          35,
+          60,
+          60,
+          0
+        ],
+        "cmjn2": [
+          0,
+          20,
+          80,
+          0
+        ],
+        "cmjnTexte": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "couleur": "#a66666",
+        "couleur2": "",
+        "taille": "",
+        "droite": true
+      },
+      {
+        "id": "mybhavmjuti3vqfnoi",
+        "auteur": "Hadrien, Popescu & Héban",
+        "annee": "2016",
+        "titre": "Noir comme le sang",
+        "serie": "ELFES",
+        "tome": "15",
+        "tags": "bd, fantasy",
+        "commentaire": "",
+        "affiche": "serie",
+        "sens": "haut",
+        "posTome": "haut",
+        "largeur": "10",
+        "hauteur": "320",
+        "cmjn": [
+          65,
+          50,
+          40,
+          0
+        ],
+        "cmjn2": [
+          0,
+          20,
+          80,
+          0
+        ],
+        "cmjnTexte": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "couleur": "#598099",
+        "couleur2": "",
+        "taille": "",
+        "droite": true
+      },
+      {
+        "id": "mybhckncwf0a4nzxv4s",
+        "auteur": "J. L. Istin, Duarte & Héban",
+        "annee": "2017",
+        "titre": "Rouge comme la lave",
+        "serie": "ELFES",
+        "tome": "16",
+        "tags": "bd, fantasy",
+        "commentaire": "",
+        "affiche": "serie",
+        "sens": "haut",
+        "posTome": "haut",
+        "largeur": "10",
+        "hauteur": "320",
+        "cmjn": [
+          75,
+          55,
+          40,
+          0
+        ],
+        "cmjn2": [
+          0,
+          20,
+          80,
+          0
+        ],
+        "cmjnTexte": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "couleur": "#407399",
+        "couleur2": "",
+        "taille": "",
+        "droite": true
+      },
+      {
+        "id": "mybhdi0mkhkqtqhznu9",
+        "auteur": "Jarry & Maconi",
+        "annee": "2016",
+        "titre": "Le Sang noir des Sylvains",
+        "serie": "ELFES",
+        "tome": "17",
+        "tags": "bd, fantasy",
+        "commentaire": "",
+        "affiche": "serie",
+        "sens": "haut",
+        "posTome": "haut",
+        "largeur": "10",
+        "hauteur": "320",
+        "cmjn": [
+          70,
+          50,
+          55,
+          0
+        ],
+        "cmjn2": [
+          0,
+          20,
+          80,
+          0
+        ],
+        "cmjnTexte": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "couleur": "#4d8073",
+        "couleur2": "",
+        "taille": "",
+        "droite": true
+      },
+      {
+        "id": "mybhekv5mx6zn3rlac",
+        "auteur": "Peru, Bileau & Goux",
+        "annee": "2017",
+        "titre": "Alyana",
+        "serie": "ELFES",
+        "tome": "18",
+        "tags": "bd, fantasy",
+        "commentaire": "",
+        "affiche": "serie",
+        "sens": "haut",
+        "posTome": "haut",
+        "largeur": "10",
+        "hauteur": "320",
+        "cmjn": [
+          45,
+          55,
+          55,
+          0
+        ],
+        "cmjn2": [
+          0,
+          20,
+          80,
+          0
+        ],
+        "cmjnTexte": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "couleur": "#8c7373",
+        "couleur2": "",
+        "taille": "",
+        "droite": true
+      },
+      {
+        "id": "mybhg1l4wd5cctgag0a",
+        "auteur": "Corbeyran & Vukic",
+        "annee": "2017",
+        "titre": "L'Ermite de l'Ourann",
+        "serie": "ELFES",
+        "tome": "19",
+        "tags": "bd, fantasy",
+        "commentaire": "",
+        "affiche": "serie",
+        "sens": "haut",
+        "posTome": "haut",
+        "largeur": "10",
+        "hauteur": "320",
+        "cmjn": [
+          35,
+          60,
+          60,
+          0
+        ],
+        "cmjn2": [
+          0,
+          20,
+          80,
+          0
+        ],
+        "cmjnTexte": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "couleur": "#a66666",
+        "couleur2": "",
+        "taille": "",
+        "droite": true
+      },
+      {
+        "id": "mybhh38rempryp0iy0w",
+        "auteur": "Hadrien, Dimat & Héban",
+        "annee": "2017",
+        "titre": "Noirs d'écailles",
+        "serie": "ELFES",
+        "tome": "20",
+        "tags": "bd, fantasy",
+        "commentaire": "",
+        "affiche": "serie",
+        "sens": "haut",
+        "posTome": "haut",
+        "largeur": "10",
+        "hauteur": "320",
+        "cmjn": [
+          65,
+          50,
+          40,
+          0
+        ],
+        "cmjn2": [
+          0,
+          20,
+          80,
+          0
+        ],
+        "cmjnTexte": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "couleur": "#598099",
+        "couleur2": "",
+        "taille": "",
+        "droite": true
+      },
+      {
+        "id": "mybhj4rgm3r7hf1p1lp",
+        "auteur": "J. L. Istin & Duarte",
+        "annee": "2018",
+        "titre": "Renaissance",
+        "serie": "ELFES",
+        "tome": "21",
+        "tags": "bd, fantasy",
+        "commentaire": "",
+        "affiche": "serie",
+        "sens": "haut",
+        "posTome": "haut",
+        "largeur": "10",
+        "hauteur": "320",
+        "cmjn": [
+          75,
+          55,
+          40,
+          0
+        ],
+        "cmjn2": [
+          0,
+          20,
+          80,
+          0
+        ],
+        "cmjnTexte": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "couleur": "#407399",
+        "couleur2": "",
+        "taille": "",
+        "droite": true
+      },
+      {
+        "id": "mybhklpaybrewxvu",
+        "auteur": "Jarry, Maconi, Lamirand & Benoit",
+        "annee": "2018",
+        "titre": "Le Gardien des racines",
+        "serie": "ELFES",
+        "tome": "22",
+        "tags": "bd, fantasy",
+        "commentaire": "",
+        "affiche": "serie",
+        "sens": "haut",
+        "posTome": "haut",
+        "largeur": "10",
+        "hauteur": "320",
+        "cmjn": [
+          70,
+          50,
+          55,
+          0
+        ],
+        "cmjn2": [
+          0,
+          20,
+          80,
+          0
+        ],
+        "cmjnTexte": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "couleur": "#4d8073",
+        "couleur2": "",
+        "taille": "",
+        "droite": true
+      },
+      {
+        "id": "mybhm07yv8bqvgciv6",
+        "auteur": "Peru, Bileau & Jacquemoire",
+        "annee": "2019",
+        "titre": "Le Goût de la mort",
+        "serie": "ELFES",
+        "tome": "23",
+        "tags": "bd, fantasy",
+        "commentaire": "",
+        "affiche": "serie",
+        "sens": "haut",
+        "posTome": "haut",
+        "largeur": "10",
+        "hauteur": "320",
+        "cmjn": [
+          45,
+          55,
+          58,
+          0
+        ],
+        "cmjn2": [
+          0,
+          20,
+          80,
+          0
+        ],
+        "cmjnTexte": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "couleur": "#8c736b",
+        "couleur2": "",
+        "taille": "",
+        "droite": true
+      },
+      {
+        "id": "mybhng672qe69zd6yc3",
+        "auteur": "Cordbeyran & Vukic",
+        "annee": "2019",
+        "titre": "Le Bagne de Komoorth",
+        "serie": "ELFES",
+        "tome": "24",
+        "tags": "bd, fantasy",
+        "commentaire": "",
+        "affiche": "serie",
+        "sens": "haut",
+        "posTome": "haut",
+        "largeur": "10",
+        "hauteur": "320",
+        "cmjn": [
+          35,
+          60,
+          60,
+          0
+        ],
+        "cmjn2": [
+          0,
+          20,
+          80,
+          0
+        ],
+        "cmjnTexte": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "couleur": "#a66666",
+        "couleur2": "",
+        "taille": "",
+        "droite": true
+      },
+      {
+        "id": "mybhot5y864v11y2huk",
+        "auteur": "rleston, Dimat & Aquaro",
+        "annee": "2019",
+        "titre": "Vengeance noire",
+        "serie": "ELFES",
+        "tome": "25",
+        "tags": "bd, fantasy",
+        "commentaire": "",
+        "affiche": "serie",
+        "sens": "haut",
+        "posTome": "haut",
+        "largeur": "10",
+        "hauteur": "320",
+        "cmjn": [
+          65,
+          50,
+          40,
+          0
+        ],
+        "cmjn2": [
+          0,
+          20,
+          80,
+          0
+        ],
+        "cmjnTexte": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "couleur": "#598099",
+        "couleur2": "",
+        "taille": "",
+        "droite": true
+      },
+      {
+        "id": "mybhrhoog7mxfdh3m9s",
+        "auteur": "Jarry, J. L. Istin, Duarte & Lorusso",
+        "annee": "2020",
+        "titre": "Raïken-Kahlaal",
+        "serie": "ELFES",
+        "tome": "26",
+        "tags": "bd, fantasy",
+        "commentaire": "",
+        "affiche": "serie",
+        "sens": "haut",
+        "posTome": "haut",
+        "largeur": "10",
+        "hauteur": "320",
+        "cmjn": [
+          75,
+          55,
+          40,
+          0
+        ],
+        "cmjn2": [
+          0,
+          20,
+          80,
+          0
+        ],
+        "cmjnTexte": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "couleur": "#407399",
+        "couleur2": "",
+        "taille": "",
+        "droite": true
+      },
+      {
+        "id": "mybht0jdog9igwl3w5q",
+        "auteur": "Jarry, Maconi, Benoit & Aquaro",
+        "annee": "2020",
+        "titre": "Les Maîtres Ogham",
+        "serie": "ELFES",
+        "tome": "27",
+        "tags": "bd, fantasy",
+        "commentaire": "",
+        "affiche": "serie",
+        "sens": "haut",
+        "posTome": "haut",
+        "largeur": "10",
+        "hauteur": "320",
+        "cmjn": [
+          70,
+          50,
+          55,
+          0
+        ],
+        "cmjn2": [
+          0,
+          20,
+          80,
+          0
+        ],
+        "cmjnTexte": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "couleur": "#4d8073",
+        "couleur2": "",
+        "taille": "",
+        "droite": true
+      },
+      {
+        "id": "mybhuinnwmbdjrf1usf",
+        "auteur": "Peru, Bileau, Duarte & Jacquemoire",
+        "annee": "2020",
+        "titre": "Au Royaume des aveugles",
+        "serie": "ELFES",
+        "tome": "28",
+        "tags": "bd, fantasy",
+        "commentaire": "",
+        "affiche": "serie",
+        "sens": "haut",
+        "posTome": "haut",
+        "largeur": "10",
+        "hauteur": "320",
+        "cmjn": [
+          45,
+          55,
+          55,
+          0
+        ],
+        "cmjn2": [
+          0,
+          20,
+          80,
+          0
+        ],
+        "cmjnTexte": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "couleur": "#8c7373",
+        "couleur2": "",
+        "taille": "",
+        "droite": true
+      },
+      {
+        "id": "mybhwaj15yjdb2ge0jh",
+        "auteur": "J. L. Istin, Lorusso, Duarte & Nanjan",
+        "annee": "2020",
+        "titre": "Lea'saa l'Elfe rouge",
+        "serie": "ELFES",
+        "tome": "29",
+        "tags": "bd, fantasy",
+        "commentaire": "",
+        "affiche": "serie",
+        "sens": "haut",
+        "posTome": "haut",
+        "largeur": "10",
+        "hauteur": "320",
+        "cmjn": [
+          35,
+          60,
+          60,
+          0
+        ],
+        "cmjn2": [
+          0,
+          20,
+          80,
+          0
+        ],
+        "cmjnTexte": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "couleur": "#a66666",
+        "couleur2": "",
+        "taille": "",
+        "droite": true
+      },
+      {
+        "id": "mybhz2dper0gxxrt0c",
+        "auteur": "Arleston, Dimat & Aquaro",
+        "annee": "2021",
+        "titre": "Le Scintillement des ténèbres",
+        "serie": "ELFES",
+        "tome": "30",
+        "tags": "bd, fantasy",
+        "commentaire": "",
+        "affiche": "serie",
+        "sens": "haut",
+        "posTome": "haut",
+        "largeur": "10",
+        "hauteur": "320",
+        "cmjn": [
+          65,
+          50,
+          40,
+          0
+        ],
+        "cmjn2": [
+          0,
+          20,
+          80,
+          0
+        ],
+        "cmjnTexte": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "couleur": "#598099",
+        "couleur2": "",
+        "taille": "",
+        "droite": true
+      },
+      {
+        "id": "mybi1g4at5xjhcffa8h",
+        "auteur": "J. L. Istin, Duarte & Nanjan",
+        "annee": "2022",
+        "titre": "Ylanoon",
+        "serie": "ELFES",
+        "tome": "31",
+        "tags": "bd, fantasy",
+        "commentaire": "",
+        "affiche": "serie",
+        "sens": "haut",
+        "posTome": "haut",
+        "largeur": "10",
+        "hauteur": "320",
+        "cmjn": [
+          75,
+          55,
+          40,
+          0
+        ],
+        "cmjn2": [
+          0,
+          20,
+          80,
+          0
+        ],
+        "cmjnTexte": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "couleur": "#407399",
+        "couleur2": "",
+        "taille": "",
+        "droite": true
+      },
+      {
+        "id": "mybi46zma1hp3zq7pud",
+        "auteur": "Jarry, Saito, Nanjan & Pinchuk",
+        "annee": "2022",
+        "titre": "Ora",
+        "serie": "ELFES",
+        "tome": "32",
+        "tags": "bd, fantasy",
+        "commentaire": "",
+        "affiche": "serie",
+        "sens": "haut",
+        "posTome": "haut",
+        "largeur": "10",
+        "hauteur": "320",
+        "cmjn": [
+          70,
+          50,
+          55,
+          0
+        ],
+        "cmjn2": [
+          0,
+          20,
+          80,
+          0
+        ],
+        "cmjnTexte": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "couleur": "#4d8073",
+        "couleur2": "",
+        "taille": "",
+        "droite": true
+      },
+      {
+        "id": "mybi5fh7asss9xn1h0r",
+        "auteur": "Peru, Bileau & Jacquemoire",
+        "annee": "2022",
+        "titre": "Une guerre, trois couronnes",
+        "serie": "ELFES",
+        "tome": "33",
+        "tags": "bd, fantasy",
+        "commentaire": "",
+        "affiche": "serie",
+        "sens": "haut",
+        "posTome": "haut",
+        "largeur": "10",
+        "hauteur": "320",
+        "cmjn": [
+          45,
+          55,
+          55,
+          0
+        ],
+        "cmjn2": [
+          0,
+          20,
+          80,
+          0
+        ],
+        "cmjnTexte": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "couleur": "#8c7373",
+        "couleur2": "",
+        "taille": "",
+        "droite": true
+      },
+      {
+        "id": "mybi90c0lpt11k1t6m",
+        "auteur": "J. L. Istin, Lorusso, Cuneo & Nanjan",
+        "annee": "2022",
+        "titre": "La Voie des Zul Kassaï",
+        "serie": "ELFES",
+        "tome": "34",
+        "tags": "bd, fantasy",
+        "commentaire": "",
+        "affiche": "serie",
+        "sens": "haut",
+        "posTome": "haut",
+        "largeur": "10",
+        "hauteur": "320",
+        "cmjn": [
+          35,
+          60,
+          60,
+          0
+        ],
+        "cmjn2": [
+          0,
+          20,
+          80,
+          0
+        ],
+        "cmjnTexte": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "couleur": "#a66666",
+        "couleur2": "",
+        "taille": "",
+        "droite": true
+      },
+      {
+        "id": "mybicx40kxwldd2kcra",
+        "auteur": "Arleston, Dimat & Aquaro",
+        "annee": "2023",
+        "titre": "Le Havre des ombres",
+        "serie": "ELFES",
+        "tome": "35",
+        "tags": "bd, fantasy",
+        "commentaire": "",
+        "affiche": "serie",
+        "sens": "haut",
+        "posTome": "haut",
+        "largeur": "10",
+        "hauteur": "320",
+        "cmjn": [
+          65,
+          50,
+          40,
+          0
+        ],
+        "cmjn2": [
+          0,
+          20,
+          80,
+          0
+        ],
+        "cmjnTexte": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "couleur": "#598099",
+        "couleur2": "",
+        "taille": "",
+        "droite": true
       }
-    ],
-    []
+    ]
   ]
 }
