@@ -337,7 +337,22 @@ function afficher() {
     conteneur.replaceChildren(...etages.flatMap((livres, i) => {
         const etage = document.createElement("div");
         etage.className = "etage";
-        etage.append(...livres.map(creerLivre));
+
+        // d'abord le groupe de gauche, puis celui de droite
+        const ordre = [
+            ...livres.filter(l => !l.droite),
+            ...livres.filter(l => l.droite)
+        ];
+
+        etage.append(...ordre.map(livre => {
+            const element = creerLivre(livre);
+            element.classList.toggle("droite", Boolean(livre.droite));
+            return element;
+        }));
+
+        // le premier livre de droite pousse son groupe au bout
+        const premier = etage.querySelector(".livre.droite");
+        if (premier) premier.style.marginLeft = "auto";
 
         return [etage, creerPied(i)];
     }));
@@ -447,14 +462,37 @@ function poser(element, x, y) {
     const basDe = l => Math.round(l.getBoundingClientRect().bottom);
     const rangees = [...new Set(autres.map(basDe))].sort((a, b) => a - b);
     const rangee = rangees.find(b => y <= b + 7) ?? rangees.at(-1);
+    const dansRangee = autres.filter(l => Math.abs(basDe(l) - rangee) <= 2);
 
-    // premier livre situé après le pointeur
-    const suivant = autres.find(l => {
-        const r = l.getBoundingClientRect();
+    // bords du trou entre les deux groupes
+    const cadre = etage.getBoundingClientRect();
+    const finGauche = Math.max(cadre.left, ...dansRangee
+        .filter(l => !l.classList.contains("droite"))
+        .map(l => l.getBoundingClientRect().right));
+    const debutDroite = Math.min(cadre.right, ...dansRangee
+        .filter(l => l.classList.contains("droite"))
+        .map(l => l.getBoundingClientRect().left));
 
-        return basDe(l) > rangee + 2 ||
-            (Math.abs(basDe(l) - rangee) <= 2 && x < r.left + r.width / 2);
-    });
+    // côté le plus proche du pointeur
+    const aDroite = x - finGauche > debutDroite - x;
+
+    // premier livre du même côté situé après le pointeur
+    let suivant = autres
+        .filter(l => l.classList.contains("droite") === aDroite)
+        .find(l => {
+            const r = l.getBoundingClientRect();
+
+            return basDe(l) > rangee + 2 ||
+                (Math.abs(basDe(l) - rangee) <= 2 && x < r.left + r.width / 2);
+        });
+
+    // à la fin du groupe de gauche = juste avant le groupe de droite
+    if (!suivant && !aDroite) {
+        suivant = autres.find(l => l.classList.contains("droite"));
+    }
+
+    // le côté est enregistré avec le livre
+    etages.flat().find(l => l.id === element.dataset.id).droite = aDroite;
 
     etage.insertBefore(element, suivant ?? null);
     memoriserPositions();
