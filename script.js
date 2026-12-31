@@ -665,7 +665,7 @@ function supprimerLivre() {
 function exporter() {
     const lien = document.createElement("a");
     lien.href = URL.createObjectURL(
-        new Blob([JSON.stringify({ etiquettes, etages })], { type: "application/json" })
+        new Blob([JSON.stringify({ etiquettes, etages }, null, 2)], { type: "application/json" })
     );
     lien.download = "bibliotheque.json";
     lien.click();
