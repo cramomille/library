@@ -366,7 +366,6 @@ dialog textarea {
 }
 
 @media (max-width: 600px) {
-    /* le navigateur garde le défilement vertical et le zoom */
     .etage,
     .livre {
         touch-action: pan-y pinch-zoom;
@@ -374,5 +373,13 @@ dialog textarea {
 
     body:not(.glisse) .livre.leve {
         transform: translateY(-10px);
+    }
+
+    body:not(.glisse) .livre.pousse-gauche {
+        transform: translateX(-4px);
+    }
+
+    body:not(.glisse) .livre.pousse-droite {
+        transform: translateX(4px);
     }
 }

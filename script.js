@@ -808,9 +808,26 @@ demarrer();
 
     function lever(livre) {
         if (livre === leve) return;
-        leve?.classList.remove("leve");
-        livre?.classList.add("leve");
         leve = livre;
+
+        // on remet tout en place
+        conteneur.querySelectorAll(".leve, .pousse-gauche, .pousse-droite")
+            .forEach(l => l.classList.remove("leve", "pousse-gauche", "pousse-droite"));
+
+        if (!livre) return;
+
+        const bas = l => l.offsetTop + l.offsetHeight;
+        const livres = [...livre.parentElement.querySelectorAll(":scope > .livre")];
+        const position = livres.indexOf(livre);
+
+        livres.forEach((l, i) => {
+            if (bas(l) !== bas(livre)) return;   // autre rangée : ne bouge pas
+
+            l.classList.add(
+                i < position ? "pousse-gauche" :
+                i > position ? "pousse-droite" : "leve"
+            );
+        });
     }
 
     function fin() {
